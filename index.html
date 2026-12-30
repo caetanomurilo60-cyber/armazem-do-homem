@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Armazém do Homem Barbearia</title>
+<meta name="claude:search" content="Site da barbearia Armazém do Homem, em Iporá-GO. Abre com o letreiro gigante e uma navalha 3D que se abre conforme a rolagem, seguida de um mergulho na lâmina gravada; depois vem uma máquina de cortar cabelo 3D que reage ao mouse. Segue com serviços, experiência, localização e contato. Cada serviço abre o WhatsApp com a mensagem de agendamento pronta. Visual com fotos de barbearia em luz quente, madeira escura, vinho e dourado. Landing page de barbearia, barber shop website.">
+<meta name="description" content="Barbearia no Centro de Iporá-GO. Corte, barba, combo e atendimento infantil. Agende pelo WhatsApp (64) 98103-7003.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Instrument+Sans:wght@400;500;600&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.13/dist/index.global.js"></script>
+<style type="text/tailwindcss">
+@theme {
+  --font-display: "League Gothic", "Oswald", "Arial Narrow", Impact, sans-serif;
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --color-fosco: #151210;
+  --color-carvao: #1e1916;
+  --color-madeira: #2b1a11;
+  --color-tabua: #41281a;
+  --color-cobre: #c9854f;
+  --color-ouro: #e3b778;
+  --color-osso: #f1e7da;
+  --color-areia: #c4b3a1;
+}
+</style>
+<style>
+html{scroll-padding-top:84px;background:#151210}
+body{margin:0;color-scheme:dark;background:#151210;color:#f1e7da;overflow-x:clip}
+*{min-width:0}
+:focus-visible{outline:3px solid #e3b778;outline-offset:3px}
+.metal{background:linear-gradient(170deg,#f6d9a4 0%,#dda866 38%,#b97643 72%,#e0ad6d 100%);color:#1c110a}
+.metal:hover{filter:brightness(1.08)}
+/* o respiro no topo evita cortar o acento do É */
+.nome{padding-top:.16em;margin-top:-.16em;color:#f1e7da;background:linear-gradient(180deg,#fff6ea 5%,#e8d3b8 48%,#b98a62 96%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* luz que acompanha o ponteiro dentro do card */
+.card{position:relative;isolation:isolate;overflow:hidden;transition:transform .35s,background-color .35s}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(227,183,120,.24),transparent 70%)}
+.card:hover::before,.card:focus-within::before{opacity:1}
+.card:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px)}
+.card .icone{transition:transform .5s cubic-bezier(.3,1.8,.5,1)}.card:hover .icone{transform:rotate(-16deg) scale(1.22)}
+.revela{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.revela.on.on{opacity:1;transform:none}
+/* cards entram virando e depois inclinam com o ponteiro */
+.vira{opacity:0;transform:perspective(1100px) rotateX(-24deg) translateY(70px) scale(.94);transform-origin:50% 0}
+.titulo .masc{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .02em .12em;margin:-.14em -.02em -.12em}
+.titulo .masc>span{display:inline-block;transform:translateY(125%) rotate(5deg);transform-origin:0 100%;transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*65ms)}
+.titulo.on .masc>span{transform:none}
+/* reflexo que atravessa o letreiro enquanto a navalha abre */
+.fio{--a:#fff6ea;--b:#cdb497;padding-top:.16em;margin-top:-.16em;background:linear-gradient(105deg,transparent calc(var(--p,-20%) - 16%),#fff var(--p,-20%),transparent calc(var(--p,-20%) + 16%)),linear-gradient(180deg,var(--a) 20%,var(--b) 96%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.fio.ouro{--a:#f2cf96;--b:#b97643}
+.barra{transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#b97643,#f6d9a4)}
+.rota::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:#e3b778;transform:scaleX(0);transition:transform .35s}
+.rota:hover::after,.rota[aria-current]::after{transform:scaleX(1)}
+/* reflexo que passa pelos botões de metal */
+a.metal{position:relative;overflow:hidden}
+a.metal::after{content:"";position:absolute;inset:-20% auto -20% 0;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:translateX(-140%) skewX(-18deg);animation:reflexo 5.5s ease-in-out infinite}
+@keyframes reflexo{0%,62%{transform:translateX(-140%) skewX(-18deg)}88%,100%{transform:translateX(420%) skewX(-18deg)}}
+.respira{animation:respira 14s ease-in-out infinite alternate}@keyframes respira{to{transform:scale(1.07) translate(-12px,-9px)}}
+.brasa{animation:brasa 5s ease-in-out infinite alternate}@keyframes brasa{from{opacity:.62;transform:scale(.94)}to{opacity:1;transform:scale(1.14)}}
+.desce{animation:desce 1.6s ease-in-out infinite}@keyframes desce{50%{transform:translateY(9px)}}
+.pulsa{box-shadow:0 6px 22px rgba(0,0,0,.55)}
+/* fachada viva */
+.listras{animation:listras 1.6s linear infinite}@keyframes listras{to{transform:translateY(-31.74px)}}
+.pino{animation:pino 2.4s ease-in-out infinite}@keyframes pino{50%{transform:translateY(-9px)}}
+.luzes{animation:luzes 5s linear infinite}@keyframes luzes{0%,46%,50%,100%{opacity:1}48%{opacity:.72}}
+.carro{animation:carro 11s linear infinite}@keyframes carro{0%{transform:translateX(-230px)}60%,100%{transform:translateX(760px)}}
+.gira{animation:gira 7s ease-in-out infinite;transform-box:fill-box;transform-origin:62% 50%}@keyframes gira{50%{transform:scaleX(-1)}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}.revela,.vira,.card,.titulo .masc>span{opacity:1;transform:none!important;transition:none}}
+</style>
+</head>
+<body>
+<div id="root">
+  <h1 style="font:400 18vw/.9 'League Gothic',Impact,sans-serif;text-align:center;padding-top:22vh;margin:0">ARMAZÉM DO HOMEM</h1>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script>window.react = window.React; /* o UMD do Lucide procura "react" em minúsculas */</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide-react@0.460.0/dist/umd/lucide-react.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.26.4/babel.min.js"></script>
+
+<script type="text/babel" data-presets="react">
+const { useEffect, useRef, useState } = React;
+const { Accessibility, Baby, CalendarCheck, ChevronDown, Clock, CreditCard, Instagram, MapPin, Menu,
+        MessageCircle, Navigation, Nfc, Scissors, Snowflake, Sparkles, UserCheck, Waves, X } = LucideReact;
+
+/* ───────────── Dados da barbearia ───────────── */
+const INSTAGRAM = "https://www.instagram.com/barbearia.armazemdohomem/";
+const HANDLE = "@barbearia.armazemdohomem";
+const MAPS = "https://maps.app.goo.gl/U2FGgVm6qZmDqeTT8?g_st=ic";
+const FONE = "(64) 98103-7003";
+const whats = (msg) => "https://wa.me/5564981037003?text=" + encodeURIComponent(msg);
+const AGENDAR = whats("Olá! Gostaria de agendar um horário no Armazém do Homem.");
+const agendarServico = (s) => whats(`Olá! Gostaria de agendar o serviço "${s}" no Armazém do Homem. Quais horários estão disponíveis?`);
+/* Fora do Artifact (no seu domínio), mude para true e o mapa real do Google aparece no lugar da ilustração. */
+const MAPA_GOOGLE = false;
+/* Foto real da fachada, por exemplo "fotos/fachada.jpg". Vazio: aparece o desenho. */
+const FOTO_FACHADA = "";
+/* Fotos de fundo (Unsplash). Para usar as do seu salão, troque os arquivos da pasta "fotos" mantendo os nomes. Sem a foto, aparece a parede de madeira. */
+const fundoFoto = (nome) => `url("fotos/${nome}.jpg"), ${MADEIRA}`;
+
+const LINKS = [["Serviços", "#servicos"], ["Experiência", "#experiencia"], ["Localização", "#localizacao"]];
+
+const SERVICOS = [
+  { nome: "Combo Corte + Barba", icone: CalendarCheck, texto: "Cabelo e barba no mesmo horário, com um visual pensado por inteiro. Você entra uma vez e sai pronto.", destaque: true },
+  { nome: "Corte Masculino", icone: Scissors, texto: "Do clássico ao degradê, ajustado ao seu rosto e à sua rotina." },
+  { nome: "Barba Terapia", icone: Sparkles, texto: "Um tempo só para a barba: cuidado com a pele, contorno e desenho." },
+  { nome: "Desondulação / Alinhamento", icone: Waves, texto: "Menos volume e fios alinhados, mais fáceis de arrumar no dia a dia." },
+  { nome: "Corte Infantil (Kids)", icone: Baby, texto: "Atendimento com paciência e no ritmo da criança." },
+  { nome: "Acabamento / Sobrancelha", icone: UserCheck, texto: "Contornos limpos e sobrancelha no lugar entre um corte e outro." },
+];
+
+const DIFERENCIAIS = [
+  { icone: UserCheck, nome: "Profissionais especializados", texto: "Quem atende entende de corte, barba e acabamento masculino." },
+  { icone: Snowflake, nome: "Ambiente climatizado", texto: "Conforto na cadeira mesmo no calor de Goiás." },
+  { icone: Baby, nome: "Atendimento Kids", texto: "Pai e filho resolvem o visual na mesma visita." },
+  { icone: Accessibility, nome: "Acessibilidade", texto: "Espaço preparado para receber todos os clientes." },
+];
+
+/* ───────────── Textura de madeira (usada na parede e no palco 3D) ───────────── */
+function criarMadeira(w, h, tabuas, claro = 0) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const g = c.getContext("2d");
+  let semente = 7; const rnd = () => (semente = (semente * 16807) % 2147483647) / 2147483647;
+  const lw = w / tabuas;
+  for (let i = 0; i < tabuas; i++) {
+    const x = i * lw, l = 11 + claro + rnd() * 6;
+    g.save(); g.beginPath(); g.rect(x, 0, lw, h); g.clip();
+    g.fillStyle = `hsl(${19 + rnd() * 5} 38% ${l}%)`; g.fillRect(x, 0, lw, h);
+    const no = rnd() * h, nx = x + lw * (0.3 + rnd() * 0.4);
+    for (let k = 0; k < 46; k++) {
+      const bx = x + rnd() * lw, amp = 2 + rnd() * 5, f = rnd() * 6;
+      g.strokeStyle = rnd() > 0.45 ? `rgba(8,4,2,${0.12 + rnd() * 0.3})` : `rgba(190,120,70,${0.03 + rnd() * 0.09})`;
+      g.lineWidth = 0.5 + rnd() * 1.6; g.beginPath();
+      for (let y = 0; y <= h; y += 12) {
+        const d = Math.exp(-(((y - no) / 60) ** 2)) * Math.sign(bx - nx) * 12;
+        const px = bx + Math.sin(y / 130 + f) * amp + d;
+        y ? g.lineTo(px, y) : g.moveTo(px, y);
+      }
+      g.stroke();
+    }
+    const s = g.createLinearGradient(x, 0, x + lw, 0);
+    s.addColorStop(0, "rgba(0,0,0,.85)"); s.addColorStop(0.03, "rgba(255,190,130,.10)"); s.addColorStop(0.08, "rgba(0,0,0,0)");
+    s.addColorStop(0.94, "rgba(0,0,0,0)"); s.addColorStop(1, "rgba(0,0,0,.7)");
+    g.fillStyle = s; g.fillRect(x, 0, lw, h); g.restore();
+  }
+  return c;
+}
+const MADEIRA = `url(${criarMadeira(1400, 900, 9).toDataURL("image/jpeg", 0.82)})`;
+
+/* ───────────── Máquina de corte em Three.js ───────────── */
+/* Perfil do corpo: [altura, meia largura, meia profundidade, desvio em z, expoente da superelipse] */
+const PERFIL = [
+  [-1.75, .355, .31, -.02, 2.8], [-1.2, .42, .352, -.05, 3], [-.5, .462, .37, -.05, 3.2],
+  [.15, .468, .365, -.03, 3.3], [.6, .505, .37, 0, 3.5], [.95, .55, .37, .03, 3.8],
+];
+function amostra(p, y) {
+  let i = 0; while (i < p.length - 2 && y > p[i + 1][0]) i++;
+  const a = p[i], b = p[i + 1], h = b[0] - a[0], t = Math.min(1, Math.max(0, (y - a[0]) / h));
+  const inc = (k, j) => { const l = p[Math.max(0, k - 1)], r = p[Math.min(p.length - 1, k + 1)]; return (r[j] - l[j]) / (r[0] - l[0]); };
+  const t2 = t * t, t3 = t2 * t;
+  return [1, 2, 3, 4].map((j) => (2*t3 - 3*t2 + 1) * a[j] + (t3 - 2*t2 + t) * h * inc(i, j) + (3*t2 - 2*t3) * b[j] + (t3 - t2) * h * inc(i + 1, j));
+}
+const raio = (a, w, d, n) => (Math.abs(Math.cos(a) / w) ** n + Math.abs(Math.sin(a) / d) ** n) ** (-1 / n);
+
+/* Sólido fechado seguindo um perfil, com bordas arredondadas */
+function solido(THREE, perfil, borda = 0.04, folga = 0, aneis = 48, lados = 112) {
+  const y0 = perfil[0][0], y1 = perfil[perfil.length - 1][0], rings = [];
+  for (let k = 0; k <= 7; k++) { const a = (k / 7) * Math.PI / 2; rings.push([y0 + borda * (1 - Math.cos(a)), borda * (1 - Math.sin(a))]); }
+  for (let k = 1; k < aneis; k++) rings.push([y0 + borda + (y1 - y0 - 2 * borda) * k / aneis, 0]);
+  for (let k = 0; k <= 7; k++) { const a = (k / 7) * Math.PI / 2; rings.push([y1 - borda * (1 - Math.sin(a)), borda * (1 - Math.cos(a))]); }
+  const pos = [], idx = [];
+  for (const [y, ins] of rings) {
+    const [w, d, z, n] = amostra(perfil, y);
+    for (let s = 0; s < lados; s++) {
+      const a = (s / lados) * Math.PI * 2, r = raio(a, w + folga - ins, d + folga - ins, n);
+      pos.push(Math.cos(a) * r, y, Math.sin(a) * r + z);
+    }
+  }
+  for (let r = 0; r < rings.length - 1; r++) for (let s = 0; s < lados; s++) {
+    const a = r * lados + s, b = r * lados + (s + 1) % lados, c = a + lados, e = b + lados;
+    idx.push(a, c, b, b, c, e);
+  }
+  const tampa = (r, y, cima) => {
+    const c = pos.length / 3; pos.push(0, y, amostra(perfil, y)[2]);
+    for (let s = 0; s < lados; s++) { const a = r * lados + s, b = r * lados + (s + 1) % lados; cima ? idx.push(a, c, b) : idx.push(a, b, c); }
+  };
+  tampa(0, y0, false); tampa(rings.length - 1, y1, true);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+/* Placa curva que acompanha a superfície do corpo */
+function placa(THREE, y0, y1, largura, folga, atras) {
+  const nx = 24, ny = 40, pos = [], uv = [], idx = [], s = atras ? -1 : 1;
+  for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
+    const y = y0 + (y1 - y0) * j / ny, x = (i / nx - .5) * largura, [w, d, z, n] = amostra(PERFIL, y);
+    pos.push(x * s, y, s * (d * (1 - Math.abs(x / w) ** n) ** (1 / n) + folga) + z); uv.push(i / nx, j / ny);
+    if (i < nx && j < ny) { const a = j * (nx + 1) + i; idx.push(a, a + 1, a + nx + 1, a + 1, a + nx + 2, a + nx + 1); }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+/* Lâmina com dentes de verdade */
+function lamina(THREE, larg, alt, dentes, comp, esp) {
+  const s = new THREE.Shape(), p = larg / dentes, x0 = -larg / 2;
+  s.moveTo(x0 + .06, 0); s.lineTo(x0, alt * .45); s.lineTo(x0, alt);
+  for (let i = 0; i < dentes; i++) {
+    const x = x0 + i * p;
+    s.lineTo(x + p * .12, alt); s.lineTo(x + p * .3, alt + comp * .9); s.lineTo(x + p * .5, alt + comp);
+    s.lineTo(x + p * .7, alt + comp * .9); s.lineTo(x + p * .88, alt);
+  }
+  s.lineTo(-x0, alt); s.lineTo(-x0, alt * .45); s.lineTo(-x0 - .06, 0); s.closePath();
+  return new THREE.ExtrudeGeometry(s, { depth: esp, bevelEnabled: true, bevelSize: .006, bevelThickness: .012, bevelSegments: 2 });
+}
+
+/* Escovado: riscos finos na horizontal, como metal lixado */
+function escovado(THREE, w, h, n, base = 150, amp = 70) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"); x.fillStyle = `rgb(${base},${base},${base})`; x.fillRect(0, 0, w, h);
+  for (let i = 0; i < n; i++) { const v = base + (Math.random() - .5) * 2 * amp | 0; x.fillStyle = `rgba(${v},${v},${v},.4)`; x.fillRect(Math.random() * w - w * .3, Math.random() * h, w * (.3 + Math.random()), .6 + Math.random()); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+}
+/* Parafuso Phillips: arruela, cabeça abaulada e fenda em cruz */
+function phillips(THREE, raio, metal, escuro) {
+  const g = new THREE.Group(), add = peca(THREE, g);
+  add(new THREE.CylinderGeometry(raio * 1.32, raio * 1.36, raio * .22, 48), metal).rotation.x = Math.PI / 2;
+  const cab = add(new THREE.SphereGeometry(raio * 1.55, 48, 20, 0, Math.PI * 2, 0, .7), metal, 0, 0, -raio * .92); cab.rotation.x = Math.PI / 2;
+  add(new THREE.TorusGeometry(raio * 1.02, raio * .07, 10, 48), escuro, 0, 0, raio * .14);
+  for (const a of [0, Math.PI / 2]) { const f = add(new THREE.BoxGeometry(raio * 1.25, raio * .27, raio * .2), escuro, 0, 0, raio * .6); f.rotation.z = a; }
+  return g;
+}
+
+function criarMaquina(THREE, renderer) {
+  const g = new THREE.Group(), add = peca(THREE, g), env = reflexoAco(THREE, renderer, 0x55514d);
+  const risco = escovado(THREE, 512, 1024, 5200);
+  const preto = new THREE.MeshPhysicalMaterial({ color: 0x100e0d, roughness: .46, metalness: .3, clearcoat: .3, clearcoatRoughness: .4 });
+  const escuro = new THREE.MeshStandardMaterial({ color: 0x0b0a0a, roughness: .7, metalness: .4 });
+  const grafite = new THREE.MeshStandardMaterial({ color: 0x35312e, roughness: .28, metalness: 1 });
+  const vinho = new THREE.MeshPhysicalMaterial({ color: 0x560b16, roughness: .5, roughnessMap: risco, bumpMap: risco, bumpScale: .35, metalness: .92, clearcoat: .55, clearcoatRoughness: .16, envMapIntensity: 1.25 });
+  const ouro = new THREE.MeshStandardMaterial({ color: 0xe6b05c, roughness: .17, metalness: 1, envMapIntensity: 1.2 });
+  const cromo = new THREE.MeshStandardMaterial({ color: 0xf2f4f7, roughness: .1, metalness: 1, envMap: env, envMapIntensity: 1.15 });
+  // aço das lâminas: faixas claras e escuras do inox polido
+  const cg = document.createElement("canvas"); cg.width = 1024; cg.height = 256; const xg = cg.getContext("2d"), gr = xg.createLinearGradient(0, 0, 1024, 120);
+  [[0, "#8b919b"], [.16, "#dfe3e8"], [.27, "#ffffff"], [.42, "#a3a9b2"], [.56, "#c9ced6"], [.74, "#ffffff"], [.86, "#a9afb8"], [1, "#6f757e"]].forEach(([p, cor]) => gr.addColorStop(p, cor));
+  xg.fillStyle = gr; xg.fillRect(0, 0, 1024, 256); for (let i = 0; i < 900; i++) { xg.fillStyle = Math.random() > .5 ? "rgba(255,255,255,.14)" : "rgba(60,66,74,.10)"; xg.fillRect(0, Math.random() * 256, 1024, .7); }
+  const tg = new THREE.CanvasTexture(cg); tg.colorSpace = THREE.SRGBColorSpace; tg.anisotropy = 8;
+  const inox = new THREE.MeshStandardMaterial({ map: tg, color: 0xffffff, roughness: .19, metalness: 1, envMap: env, envMapIntensity: 1.5 });
+  const comUV = (geo, fx, ox, fy, oy) => { const P = geo.attributes.position, uv = new Float32Array(P.count * 2); for (let i = 0; i < P.count; i++) { uv[i * 2] = P.getX(i) * fx + ox; uv[i * 2 + 1] = P.getY(i) * fy + oy; } geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); return geo; };
+  const zf = (y) => { const a = amostra(PERFIL, y); return a[1] + a[2]; }, lx = (y) => amostra(PERFIL, y)[0];
+  const aro = (y0, y1, folga, mat, borda = .016) => { const a = amostra(PERFIL, y0), b = amostra(PERFIL, y1); return add(solido(THREE, [[y0, ...a], [y1, ...b]], borda, folga, 4), mat); };
+
+  // corpo vinho escovado, tampa preta na base e frisos dourados
+  add(comUV(solido(THREE, PERFIL, .08), .5, .5, .55, .5), vinho);
+  aro(-1.765, -1.6, .008, preto, .05); aro(-1.592, -1.565, .013, ouro); aro(.885, .985, .02, ouro); aro(.845, .862, .009, ouro, .007);
+  add(solido(THREE, [[.98, .53, .34, .03, 4], [1.2, .56, .27, .03, 5], [1.44, .575, .15, .02, 6]], .03, 0, 14), grafite);
+  // emendas da carcaça nas laterais
+  for (const l of [-1, 1]) add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([-1.55, -1.2, -.8, -.3, .15, .5, .8].map((y) => new THREE.Vector3(l * (lx(y) - .001), y, amostra(PERFIL, y)[2] - .05))), 60, .007, 8), escuro);
+
+  // placa central dourada, escovada e gravada
+  const c = document.createElement("canvas"); c.width = 320; c.height = 1500; const x = c.getContext("2d");
+  const forma = (m, r) => { x.beginPath(); x.roundRect(m, m, 320 - 2 * m, 1500 - 2 * m, r); };
+  const grad = x.createLinearGradient(0, 0, 320, 1500); [[0, "#f7d997"], [.3, "#d9a652"], [.55, "#f0c97f"], [.8, "#b98638"], [1, "#e3b465"]].forEach(([p, cor]) => grad.addColorStop(p, cor));
+  forma(3, 78); x.fillStyle = grad; x.fill(); x.save(); x.clip();
+  for (let i = 0; i < 2600; i++) { x.fillStyle = Math.random() > .5 ? "rgba(255,244,214,.10)" : "rgba(70,40,8,.09)"; x.fillRect(0, Math.random() * 1500, 320, .8); } x.restore();
+  x.strokeStyle = "#3b2608"; x.lineWidth = 5; forma(6, 76); x.stroke(); x.lineWidth = 2.5; forma(24, 58); x.stroke();
+  x.save(); x.translate(160, 750); x.rotate(-Math.PI / 2); x.fillStyle = "#1c1204"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "168px 'League Gothic', Impact, sans-serif"; x.letterSpacing = "16px"; x.fillText("ARMAZÉM PRO", 8, 12, 960); x.restore();
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const gravada = new THREE.MeshStandardMaterial({ map: tex, metalness: .96, roughness: .3, alphaTest: .5, envMapIntensity: 1.25 });
+  add(placa(THREE, -1.1, .68, .38, .013), gravada); add(placa(THREE, -1.1, .68, .38, .013, true), gravada);
+  for (const y of [-.98, .56]) { const f = phillips(THREE, .03, ouro, escuro); f.position.set(0, y, zf(y) + .014); g.add(f); }
+
+  // LED verde de carga
+  const led = new THREE.Group(); led.position.set(0, -1.33, zf(-1.33) + .004); g.add(led); const al2 = peca(THREE, led);
+  al2(new THREE.CapsuleGeometry(.034, .12, 8, 20), escuro).rotation.z = Math.PI / 2; led.children[0].scale.z = .35;
+  const luzLed = al2(new THREE.CapsuleGeometry(.019, .115, 8, 20), new THREE.MeshBasicMaterial({ color: 0x6dff9f, toneMapped: false }), 0, 0, .008); luzLed.rotation.z = Math.PI / 2; luzLed.scale.z = .5;
+  const auraLed = new THREE.Sprite(new THREE.SpriteMaterial({ map: halo(THREE, [[0, "rgba(90,255,150,.9)"], [.3, "rgba(60,230,120,.35)"], [1, "rgba(40,200,100,0)"]]), transparent: true, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending })); auraLed.scale.set(.5, .32, 1); auraLed.position.z = .05; led.add(auraLed);
+
+  // argola cromada de pendurar
+  add(new THREE.CylinderGeometry(.075, .1, .1, 36), cromo, 0, -1.795, -.02); add(new THREE.TorusGeometry(.135, .026, 20, 72), cromo, 0, -1.955, -.02);
+
+  // conjunto de corte: lâmina fixa, lâmina móvel serrilhada e 2 parafusos Phillips
+  const b = new THREE.Group(); b.position.set(0, 1.22, .115); b.rotation.x = -.13; g.add(b);
+  const fixa = add(comUV(lamina(THREE, 1.24, .43, 29, .18, .045), .8, .5, 1.4, .1), inox, 0, 0, 0, b);
+  add(new THREE.BoxGeometry(1.14, .018, .012), escuro, 0, .385, .058, b);
+  const movel = new THREE.Group(); movel.position.set(0, .03, .068); b.add(movel);
+  add(comUV(lamina(THREE, 1.0, .33, 25, .15, .034), 1, .42, 1.6, .2), inox, 0, 0, 0, movel);
+  add(new THREE.BoxGeometry(.98, .022, .02), cromo, 0, .3, .05, movel);
+  for (const px of [-.29, .29]) {
+    const ras = add(new THREE.CapsuleGeometry(.062, .07, 6, 24), escuro, px, .155, .047, movel); ras.rotation.z = Math.PI / 2; ras.scale.z = .08; // rasgo por onde a lâmina corre
+    const f = phillips(THREE, .056, cromo, escuro); f.position.set(px, .185, .125); f.rotation.z = px > 0 ? .5 : .15; b.add(f);
+  }
+
+  // alavanca de regulagem cromada, com parafuso central
+  const al = new THREE.Group(); al.position.set(-lx(.7) - .012, .7, .03); g.add(al);
+  const sh = new THREE.Shape(); sh.absarc(0, 0, .105, -.35, Math.PI + .2, false); sh.bezierCurveTo(-.1, -.25, -.02, -.42, .03, -.62); sh.absarc(.105, -.62, .076, Math.PI, Math.PI * 2, false); sh.bezierCurveTo(.17, -.42, .1, -.25, .1, -.036); sh.closePath();
+  const paleta = new THREE.ExtrudeGeometry(sh, { depth: .034, bevelEnabled: true, bevelSize: .016, bevelThickness: .016, bevelSegments: 5, curveSegments: 28 });
+  const braco = new THREE.Group(); braco.rotation.set(0, -Math.PI / 2, 0); al.add(braco); add(paleta, cromo, 0, 0, .02, braco);
+  for (let i = 0; i < 5; i++) add(new THREE.BoxGeometry(.105, .012, .014), escuro, .1, -.5 - i * .034, .073, braco);
+  add(new THREE.CylinderGeometry(.13, .13, .03, 48), grafite, 0, 0, .008, braco).rotation.x = Math.PI / 2;
+  const pf = phillips(THREE, .058, cromo, escuro); pf.position.z = .088; pf.rotation.z = .4; braco.add(pf); al.rotation.z = -.07;
+
+  // botão lateral liga/desliga com textura
+  const bt = new THREE.Group(); bt.position.set(lx(.36) - .006, .36, 0); bt.rotation.y = Math.PI / 2; bt.rotation.z = 0; g.add(bt);
+  const ret = (w, h, rr, d) => { const q = new THREE.Shape(), a = w / 2, k = h / 2; q.moveTo(-a + rr, -k); q.lineTo(a - rr, -k); q.absarc(a - rr, -k + rr, rr, -Math.PI / 2, 0); q.lineTo(a, k - rr); q.absarc(a - rr, k - rr, rr, 0, Math.PI / 2); q.lineTo(-a + rr, k); q.absarc(-a + rr, k - rr, rr, Math.PI / 2, Math.PI); q.lineTo(-a, -k + rr); q.absarc(-a + rr, -k + rr, rr, Math.PI, Math.PI * 1.5); return new THREE.ExtrudeGeometry(q, { depth: d, bevelEnabled: true, bevelSize: .008, bevelThickness: .01, bevelSegments: 3 }); };
+  add(ret(.2, .46, .07, .02), ouro, 0, 0, -.006, bt); add(ret(.15, .41, .055, .022), escuro, 0, 0, .006, bt); add(ret(.12, .24, .045, .045), preto, 0, .06, .02, bt);
+  for (let i = 0; i < 7; i++) add(new THREE.BoxGeometry(.1, .011, .014), grafite, 0, -.02 + i * .027, .077, bt);
+  const marca = new THREE.MeshBasicMaterial({ color: 0xe8e2d6 }); add(new THREE.BoxGeometry(.008, .034, .004), marca, 0, -.13, .04, bt); add(new THREE.TorusGeometry(.016, .0035, 8, 24), marca, 0, .235, .04, bt);
+
+  g.traverse((o) => { if (o.isMesh && !o.material.isMeshBasicMaterial) o.castShadow = o.receiveShadow = true; });
+  return { grupo: g, movel, fixa, alavanca: braco, auraLed };
+}
+/* Sombras reais entre as peças */
+function sombrear(THREE, renderer, cena, area) {
+  const sol = cena.userData.chave; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; sol.castShadow = true;
+  sol.shadow.mapSize.set(1024, 1024); Object.assign(sol.shadow.camera, { left: -area, right: area, top: area, bottom: -area, near: 1, far: 20 }); sol.shadow.normalBias = .03; sol.shadow.radius = 5;
+}
+
+/* ───────────── Base das cenas 3D ───────────── */
+const PARADO = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mouse = { x: 0, y: 0 };
+addEventListener("pointermove", (e) => { mouse.x = (e.clientX / innerWidth) * 2 - 1; mouse.y = (e.clientY / innerHeight) * 2 - 1; }, { passive: true });
+const limita = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const suaveEntre = (v, a, b) => { const t = limita((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+/* 0 quando o elemento entra por baixo da tela, 1 quando sai por cima */
+const passagem = (el) => { const r = el.getBoundingClientRect(); return limita((innerHeight - r.top) / (innerHeight + r.height)); };
+
+/* Cria o WebGL só quando a cena se aproxima da tela e só desenha enquanto ela está visível */
+function Cena({ montar, alvo, reserva = null, className = "" }) {
+  const ref = useRef(null), [falhou, setFalhou] = useState(false);
+  useEffect(() => {
+    let vivo = true, limpar = () => {};
+    const canvas = ref.current, caixa = alvo ? alvo.current : canvas.parentElement;
+    const iniciar = () => Promise.all([import("three"), document.fonts?.load("40px 'League Gothic'").catch(() => {})]).then(([THREE]) => {
+      if (!vivo) return;
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 768 ? 1.75 : 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
+      const cena = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, .1, 60); camera.position.z = 11;
+      const env = iluminar(THREE, renderer, cena);
+      const obra = montar(THREE, { cena, camera, caixa, renderer });
+      const m = { x: 0, y: 0 };
+      let raf = 0, t = 0, ant = 0, visivel = true;
+      const desenhar = (dt) => {
+        const s = 1 - Math.exp(-dt * 4);
+        if (!PARADO) { m.x += (mouse.x - m.x) * s; m.y += (mouse.y - m.y) * s; }
+        cena.environmentRotation.set(Math.sin(t * .43) * .1, Math.sin(t * .6) * .3 + m.x * .25, 0); // o estúdio de luz se move: os reflexos correm pelo metal
+        obra.quadro(t, dt, m); renderer.render(cena, camera);
+      };
+      const medir = () => {
+        const w = caixa.clientWidth, h = caixa.clientHeight; if (!w || !h) return;
+        renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+        obra.medir?.(w, h, 2 * Math.tan(camera.fov * Math.PI / 360) * camera.position.z / h);
+        desenhar(PARADO ? 9 : 0);
+      };
+      const laco = (n) => { const dt = Math.min(.1, (n - ant) / 1000); ant = n; t += dt; desenhar(dt); raf = requestAnimationFrame(laco); };
+      const ro = new ResizeObserver(medir); ro.observe(caixa); medir();
+      const io = new IntersectionObserver(([e]) => {
+        visivel = e.isIntersecting; cancelAnimationFrame(raf);
+        if (visivel && !PARADO) { ant = performance.now(); raf = requestAnimationFrame(laco); }
+      }); io.observe(caixa);
+      canvas.style.opacity = 1;
+      limpar = () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); env.dispose(); renderer.dispose(); };
+    }).catch((e) => { console.warn("Cena 3D indisponível:", e); vivo && setFalhou(true); });
+    const perto = new IntersectionObserver(([e]) => { if (e.isIntersecting) { perto.disconnect(); iniciar(); } }, { rootMargin: "90% 0px" });
+    perto.observe(caixa);
+    return () => { vivo = false; perto.disconnect(); limpar(); };
+  }, []);
+  return <><canvas ref={ref} aria-hidden="true" className={"pointer-events-none absolute inset-0 h-full w-full opacity-0 transition-opacity duration-1000 " + className} />{falhou && reserva}</>;
+}
+
+/* Estúdio de luz: painéis que o cromo e o cobre refletem, mais luzes direcionais e pontuais */
+function iluminar(THREE, renderer, cena) {
+  const estudio = new THREE.Scene(); estudio.background = new THREE.Color(0x2b231d);
+  const painel = (cor, f, w, h, x, y, z) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(cor).multiplyScalar(f), side: THREE.DoubleSide }));
+    m.position.set(x, y, z); m.lookAt(0, 0, 0); estudio.add(m);
+  };
+  painel(0xfff1dc, 9, 1.6, 7, -5, 1, 3); painel(0xffffff, 7, .8, 7, 5, 0, 3.5); painel(0xffb877, 5, 6, 1.4, 0, 5.5, 2);
+  painel(0xd8e4ff, 4, 2, 6, 4, 1, -5); painel(0xff9a55, 3, 5, 1.2, -1, -5, 3);
+  painel(0xfff6ea, 1.5, 9, 1.5, 0, 1.2, 7); painel(0xffffff, 2.4, 9, 1.1, 0, 3.6, 6.4); painel(0xffe2bd, 1.3, 8, 1.6, 0, -1.8, 7); painel(0xfff0dc, 1.6, 1.6, 6, -3.4, 0, 6); painel(0xfff0dc, 1.2, 1.4, 6, 3.6, -.5, 6);
+  const pm = new THREE.PMREMGenerator(renderer), env = pm.fromScene(estudio, .025); cena.environment = env.texture; pm.dispose();
+  const chave = new THREE.DirectionalLight(0xffe9cf, 2.6); chave.position.set(-4, 5, 6); cena.add(chave); cena.userData.chave = chave;
+  const contra = new THREE.DirectionalLight(0xcfdcff, 2); contra.position.set(5, 3, -4); cena.add(contra);
+  const quente = new THREE.PointLight(0xff9b52, 40, 14); quente.position.set(-3, -2, 3); cena.add(quente); cena.userData.quente = quente;
+  return env;
+}
+const materiais = (THREE) => ({
+  preto: new THREE.MeshPhysicalMaterial({ color: 0x17140f, roughness: .5, metalness: .25, clearcoat: .25, clearcoatRoughness: .5 }),
+  cobre: new THREE.MeshStandardMaterial({ color: 0xd08a50, roughness: .2, metalness: 1 }),
+  ouro: new THREE.MeshStandardMaterial({ color: 0xe9b768, roughness: .16, metalness: 1 }),
+  cromo: new THREE.MeshStandardMaterial({ color: 0xf6f8fa, roughness: .13, metalness: 1, envMapIntensity: 1.5 }),
+});
+const peca = (THREE, pai) => (geo, mat, x = 0, y = 0, z = 0, dest = pai) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); dest.add(m); return m; };
+function halo(THREE, paradas) {
+  const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d"), g = x.createRadialGradient(64, 64, 0, 64, 64, 63);
+  paradas.forEach(([p, cor]) => g.addColorStop(p, cor)); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx;
+}
+/* Tablado de madeira com aro de cobre e sombra de contato */
+function tablado(THREE, M) {
+  const base = new THREE.Group(), add = peca(THREE, base);
+  const tm = new THREE.CanvasTexture(criarMadeira(512, 512, 5)); tm.colorSpace = THREE.SRGBColorSpace;
+  add(new THREE.CylinderGeometry(1, 1, .22, 96), new THREE.MeshStandardMaterial({ map: tm, color: 0xffd9b8, roughness: .55, metalness: .1 }), 0, -.11);
+  for (const [y, r] of [[-.02, .012], [-.2, .018]]) add(new THREE.TorusGeometry(1.003, r, 12, 120), M.cobre, 0, y).rotation.x = Math.PI / 2;
+  add(new THREE.PlaneGeometry(1.5, 1.5), new THREE.MeshBasicMaterial({ map: halo(THREE, [[0, "rgba(0,0,0,.9)"], [1, "rgba(0,0,0,0)"]]), transparent: true, depthWrite: false }), 0, .004).rotation.x = -Math.PI / 2;
+  return base;
+}
+/* Poeira dourada suspensa na luz */
+function poeira(THREE, n, lx, ly) {
+  const p = new Float32Array(n * 3), v = [];
+  for (let i = 0; i < n; i++) { p.set([(Math.random() - .5) * lx, (Math.random() - .5) * ly, (Math.random() - .6) * 5], i * 3); v.push([.05 + Math.random() * .12, Math.random() * 6]); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(p, 3));
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({ map: halo(THREE, [[0, "rgba(255,226,170,1)"], [.3, "rgba(240,180,110,.6)"], [1, "rgba(240,170,90,0)"]]), size: .085, transparent: true, opacity: .85, toneMapped: false, depthWrite: false, blending: THREE.AdditiveBlending }));
+  pts.anima = (t, dt) => { for (let i = 0; i < n; i++) { p[i * 3 + 1] += v[i][0] * dt; p[i * 3] += Math.sin(t * .6 + v[i][1]) * dt * .06; if (p[i * 3 + 1] > ly / 2) p[i * 3 + 1] = -ly / 2; } g.attributes.position.needsUpdate = true; };
+  return pts;
+}
+
+/* Luzes desfocadas ao fundo e vapor subindo */
+function atmosfera(THREE) {
+  const g = new THREE.Group(), luz = halo(THREE, [[0, "rgba(255,205,130,.9)"], [.55, "rgba(240,165,85,.55)"], [.8, "rgba(230,150,70,.16)"], [1, "rgba(230,150,70,0)"]]), nev = halo(THREE, [[0, "rgba(255,238,215,.5)"], [.45, "rgba(255,232,205,.18)"], [1, "rgba(255,230,200,0)"]]);
+  const faz = (map, op) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map, transparent: true, opacity: op, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending })); g.add(s); return s; };
+  const bokeh = Array.from({ length: 13 }, (_, i) => { const s = faz(luz, 0); s.userData = { x: ((i * .618) % 1 - .5) * 11, y: ((i * .377) % 1 - .5) * 5.4, f: i * 1.7, r: .12 + (i % 4) * .09 }; s.scale.setScalar(s.userData.r * 2); return s; });
+  const vapor = Array.from({ length: 7 }, (_, i) => { const s = faz(nev, 0); s.userData = { x: (i - 3) * 1.25, f: i / 7 }; return s; });
+  g.anima = (t, m, forca = 1) => {
+    for (const s of bokeh) { const u = s.userData; s.position.set(u.x + Math.sin(t * .13 + u.f) * .5 - m.x * u.r * 2, u.y + Math.cos(t * .17 + u.f) * .35 + m.y * u.r * 1.5, -2.5); s.material.opacity = (.12 + .24 * (.5 + .5 * Math.sin(t * .8 + u.f)) ** 2) * forca; }
+    for (const s of vapor) { const u = s.userData, k = (t * .075 + u.f) % 1; s.position.set(u.x + Math.sin(k * 5 + u.f * 9) * .5, -3 + k * 4.2, -1.4); s.scale.set(1.5 + k * 2.2, 1.9 + k * 2.6, 1); s.material.opacity = Math.sin(k * Math.PI) * .13 * forca; }
+  };
+  return g;
+}
+
+/* ── Cena da abertura ── */
+function Palco3D({ alvo, vaga, parede, esq, dir }) {
+  return <Cena alvo={alvo} className="z-20" montar={(THREE, { cena, caixa, renderer }) => {
+    const segue = new THREE.PointLight(0xfff0da, 26, 12); cena.add(segue);
+    const { grupo, movel, fixa, alavanca, auraLed } = criarMaquina(THREE, renderer), pivo = new THREE.Group(); pivo.add(grupo); cena.add(pivo); sombrear(THREE, renderer, cena, 5);
+    const base = tablado(THREE, materiais(THREE)); cena.add(base);
+    const po = poeira(THREE, 120, 12, 6), atm = atmosfera(THREE); cena.add(po, atm);
+    const lugar = { x: 0, y: 0, e: 1 }; let giro = 0, sc = 0, chega = PARADO ? 1 : 0;
+    return {
+      medir(w, h, k) { // a máquina se encaixa no vão reservado entre as palavras do nome
+        const p = caixa.getBoundingClientRect(), v = vaga.current.getBoundingClientRect(), largo = innerWidth >= 768;
+        lugar.x = (v.left + v.width / 2 - p.left - w / 2) * k; lugar.y = (h / 2 - (v.top - p.top + v.height / 2)) * k;
+        lugar.e = largo ? Math.min(v.height * k / 4.35, v.width * k / .95) : v.height * k / 4.15;
+        base.visible = largo; base.position.set(lugar.x, lugar.y - lugar.e * 2.18, 0); base.scale.setScalar(lugar.e * .87);
+      },
+      quadro(t, dt, m) {
+        const topo = caixa.getBoundingClientRect().top / caixa.clientHeight, alvoS = PARADO ? 0 : limita(-topo); sc += (alvoS - sc) * (1 - Math.exp(-dt * 9));
+        chega += ((PARADO ? 1 : 1 - suaveEntre(topo, .08, .8)) - chega) * (1 - Math.exp(-dt * 6));
+        const ent = chega; giro += dt * ent ** 4; const a = giro * .38; // desce girando conforme a cena entra na tela
+        pivo.scale.setScalar(lugar.e * (.7 + .3 * ent) * (1 + sc * .55));
+        pivo.position.set(lugar.x + m.x * .12, lugar.y + (PARADO ? 0 : Math.sin(t * 1.1) * .05) - m.y * .07 + (1 - ent) * 4.5 + sc * .5, sc * 1.5);
+        pivo.rotation.set(.1 + m.y * .32 + sc * .7, 0, -.13 - m.x * .1 - sc * .5);
+        grupo.rotation.y = -.42 + a - .7 * Math.sin(a) + m.x * .75 - (1 - ent) * 5 + sc * 2.4;
+        movel.position.x = PARADO ? 0 : Math.sin(t * 38) * .012;
+        const reg = PARADO ? 0 : suaveEntre(Math.sin(t * .7), .2, .9); alavanca.rotation.z = -reg * .42; fixa.position.y = reg * .035; // a alavanca regula a altura da lâmina
+        auraLed.material.opacity = PARADO ? .8 : .55 + .35 * Math.sin(t * 2.2);
+        segue.position.set(m.x * 4, -m.y * 3 + .5, 3.6);
+        po.anima(t, dt); atm.anima(t, m);
+        parede.current.style.transform = `scale(1.08) translate(${-m.x * 12}px,${-m.y * 8 + sc * 70}px)`;
+        const px = innerWidth >= 768 ? sc * 22 : sc * 9;
+        const ab = px - (1 - ent) * (innerWidth >= 768 ? -14 : -7);
+        esq.current.style.transform = `translateX(${-ab}vw)`; dir.current.style.transform = `translateX(${ab}vw)`;
+        esq.current.style.opacity = dir.current.style.opacity = 1 - sc * .9;
+      },
+    };
+  }} />;
+}
+
+/* ───────────── Navalha 3D ───────────── */
+/* Fibra de carbono discreta: trama 2x2 em tons quase iguais de preto. Devolve cor e relevo. */
+function criarCarbono(THREE) {
+  const N = 8, q = 16, faz = (cor) => { // cada célula é um feixe; a sarja desloca duas a cada linha
+    const c = document.createElement("canvas"); c.width = c.height = N * q; const x = c.getContext("2d");
+    for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) {
+      const deitado = (a + b) % 4 < 2, X = a * q, Y = b * q, g = deitado ? x.createLinearGradient(0, Y, 0, Y + q) : x.createLinearGradient(X, 0, X + q, 0);
+      const [baixo, alto] = cor(deitado); g.addColorStop(0, baixo); g.addColorStop(.5, alto); g.addColorStop(1, baixo); x.fillStyle = g; x.fillRect(X, Y, q, q);
+      for (let f = 2; f < q; f += 3) { x.fillStyle = "rgba(0,0,0,.16)"; deitado ? x.fillRect(X, Y + f, q, .8) : x.fillRect(X + f, Y, .8, q); }
+    }
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+  };
+  const cor = faz((d) => d ? ["#1b1c1f", "#3a3c41"] : ["#121315", "#26282c"]); cor.colorSpace = THREE.SRGBColorSpace;
+  return { cor, relevo: faz((d) => d ? ["#555", "#ddd"] : ["#333", "#aaa"]) };
+}
+/* Parafuso de eixo: anel metálico, cabeça plana escovada e encaixe Torx */
+function torx(THREE, raio, metal, anel, fundo) {
+  const g = new THREE.Group(), add = peca(THREE, g);
+  add(new THREE.CylinderGeometry(raio * 1.3, raio * 1.36, .02, 64), anel).rotation.x = Math.PI / 2;
+  add(new THREE.TorusGeometry(raio * 1.1, raio * .05, 10, 64), fundo, 0, 0, .011);
+  const f = new THREE.Shape(); f.absarc(0, 0, raio * .94, 0, Math.PI * 2, false);
+  const h = new THREE.Path(); for (let i = 0; i <= 72; i++) { const a = -i / 72 * Math.PI * 2, d = raio * (.4 + .085 * Math.cos(a * 6)); i ? h.lineTo(Math.cos(a) * d, Math.sin(a) * d) : h.moveTo(d, 0); } f.holes.push(h);
+  add(new THREE.ExtrudeGeometry(f, { depth: .022, bevelEnabled: true, bevelSize: raio * .05, bevelThickness: raio * .07, bevelSegments: 4, curveSegments: 48 }), metal);
+  add(new THREE.CircleGeometry(raio * .6, 32), fundo, 0, 0, .012);
+  return g;
+}
+/* Estúdio só do aço: faixas claras e vãos escuros, como numa foto de produto */
+function reflexoAco(THREE, renderer, fundo = 0x15120f) {
+  const e = new THREE.Scene(); e.background = new THREE.Color(fundo);
+  const faixa = (cor, f, w, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(cor).multiplyScalar(f), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); e.add(m); };
+  for (const [cor, f, h, y] of [[0xffffff, 3.2, 1.1, 6.2], [0xfff3e2, .5, .9, 4.4], [0xffffff, 2.3, .8, 3], [0xe6ecf5, 1.05, 1.5, 1.1], [0xf4f6fa, .72, 1.4, -.5], [0xffffff, 1.9, .5, -2], [0xffd9a8, .8, 1.1, -3.6]]) faixa(cor, f, 15, h, 0, y, 7);
+  faixa(0xffffff, 6, 1.1, 8, -6, 1, 2.5); faixa(0xeaf1ff, 5, .7, 8, 6, 0, 2.5); faixa(0xffffff, 5, 8, 1.5, 0, 7, 0); faixa(0xffb877, 2.2, 7, 1.4, 0, -6, 2); faixa(0xdce6ff, 3, 6, 3, 0, 2, -7);
+  const pm = new THREE.PMREMGenerator(renderer), t = pm.fromScene(e, .008).texture; pm.dispose(); return t;
+}
+function criarNavalha(THREE, renderer) {
+  const M = materiais(THREE), g = new THREE.Group(), add = peca(THREE, g);
+  // Lâmina: espiga, ombro e fio côncavo num só corpo. Eixo de giro em (0,0), fio para baixo.
+  const X0 = -.95, X1 = 3.35, NX = 150, NV = 26;
+  const contorno = (x) => {
+    const s = suaveEntre(x, .72, 1.12), cauda = x < 0 ? .5 * (x / X0) ** 2 : 0, meia = x < 0 ? .125 - .05 * (x / X0) : .125;
+    let topo = (meia + cauda) * (1 - s) + .42 * s, fio = (-meia + cauda) * (1 - s) - .26 * s;
+    const f = limita((x - (X1 - .3)) / .3); if (f > 0) { const q = 1 - Math.sqrt(1 - f * f); topo -= q * .16; fio += q * .5; }
+    const c = limita((X0 + .12 - x) / .12); if (c > 0) { const q = (1 - Math.sqrt(1 - c * c)) * .05; topo -= q; fio += q; }
+    return [topo, fio, s];
+  };
+  const lado = (sinal) => {
+    const pos = [], uv = [], idx = [];
+    for (let i = 0; i <= NX; i++) for (let j = 0; j <= NV; j++) {
+      const x = X0 + (X1 - X0) * i / NX, v = j / NV, [topo, fio, s] = contorno(x);
+      const espiga = .072 * Math.sqrt(Math.max(0, 1 - Math.abs(2 * v - 1) ** 5));
+      const oca = v < .12 ? .088 * Math.sqrt(1 - ((.12 - v) / .12) ** 2) : .003 + .085 * (1 - (v - .12) / .88) ** 2.3;
+      pos.push(x, topo + (fio - topo) * v, sinal * (espiga * (1 - s) + oca * s)); uv.push(i / NX, 1 - v);
+      if (i < NX && j < NV) { const a = i * (NV + 1) + j, b = a + NV + 1; sinal > 0 ? idx.push(a, a + 1, b, b, a + 1, b + 1) : idx.push(a, b, a + 1, b, b + 1, a + 1); }
+    }
+    const q = new THREE.BufferGeometry(); q.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); q.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+    q.setIndex(idx); q.computeVertexNormals(); return q;
+  };
+  const c = document.createElement("canvas"); c.width = 4096; c.height = 640; const x = c.getContext("2d"); x.scale(2, 2);
+  x.fillStyle = "#fbfcfd"; x.fillRect(0, 0, 2048, 320);
+  for (let i = 0; i < 2600; i++) { const u = Math.random() * 2048, v = Math.random() * 320; x.fillStyle = Math.random() > .5 ? "rgba(120,128,138,.10)" : "rgba(255,255,255,.35)"; x.fillRect(u, v, .5 + Math.random() * .6, 20 + Math.random() * 130); }
+  const px = (u) => (u - X0) / (X1 - X0) * 2048;
+  x.fillStyle = "#57361f"; x.strokeStyle = "#7a5030"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "118px 'League Gothic', Impact, sans-serif";
+  const fioY = 296; x.fillStyle = "rgba(60,64,70,.55)"; x.fillRect(px(1.05), fioY - 2, 2048, 2.2); // bisel afiado
+  x.fillStyle = "#4a2c18"; x.fillText("ARMAZÉM DO HOMEM", px(2.18), 142, 830);
+  x.lineWidth = 4; for (const y of [62, 216]) { x.beginPath(); x.moveTo(px(1.28), y); x.lineTo(px(3.06), y); x.stroke(); }
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  // relevo: gravação funda e riscos de polimento
+  const cr = document.createElement("canvas"); cr.width = 2048; cr.height = 320; const z = cr.getContext("2d");
+  z.fillStyle = "#ccc"; z.fillRect(0, 0, 2048, 320);
+  for (let i = 0; i < 1500; i++) { z.fillStyle = Math.random() > .5 ? "rgba(255,255,255,.10)" : "rgba(120,120,120,.10)"; z.fillRect(Math.random() * 2048, Math.random() * 320, .8, 30 + Math.random() * 160); }
+  z.fillStyle = z.strokeStyle = "#111"; z.textAlign = "center"; z.textBaseline = "middle"; z.font = x.font; z.fillText("ARMAZÉM DO HOMEM", px(2.18), 142, 830);
+  z.lineWidth = 4; for (const y of [62, 216]) { z.beginPath(); z.moveTo(px(1.28), y); z.lineTo(px(3.06), y); z.stroke(); }
+  const relevo = new THREE.CanvasTexture(cr); relevo.anisotropy = 8;
+  const aco = new THREE.MeshStandardMaterial({ color: 0xf2f4f7, roughness: .11, metalness: 1, envMap: reflexoAco(THREE, renderer), envMapIntensity: 1.15, side: THREE.DoubleSide });
+  const acoGravado = aco.clone(); acoGravado.map = tex; acoGravado.bumpMap = relevo; acoGravado.bumpScale = .12;
+  const lam = new THREE.Group(); g.add(lam);
+  add(lado(1), acoGravado, 0, 0, 0, lam); add(lado(-1), aco, 0, 0, 0, lam);
+  // serrilhado de apoio do dedo: ressaltos embaixo da espiga e no dorso
+  for (let i = 0; i < 15; i++) { add(new THREE.CylinderGeometry(.0105, .0105, .125, 10), aco, .34 + i * .03, -.127, 0, lam).rotation.x = Math.PI / 2; if (i < 11) add(new THREE.CylinderGeometry(.009, .009, .115, 10), aco, .4 + i * .03, .127, 0, lam).rotation.x = Math.PI / 2; }
+
+  // Cabo: duas talas usinadas de alumínio anodizado preto, com vinco central em carbono e quinas chanfradas
+  const A = -3.62, B = .27, L = B - A, Z0 = .1, NU = 180;
+  const bordas = (u) => { // [de baixo, de cima]: dorso quase reto, barriga ergonômica e cauda em corte diagonal
+    const k = (u - A) / L, fim = Math.sqrt(Math.max(0, 1 - Math.max(0, (k - .955) / .045) ** 2)), ini = Math.sqrt(Math.max(0, 1 - Math.max(0, (.012 - k) / .012) ** 2));
+    const eixo = .1 * Math.sin(k * Math.PI) * (1 - k * .6) - .2 * (1 - k) ** 2.4, meia = .205 + .035 * suaveEntre(k, .35, .05) - .022 * Math.sin(k * Math.PI) + .012 * suaveEntre(k, .7, .95);
+    const corte = .27 * limita((.085 - k) / .085) ** 1.25, y0 = eixo + (.0 - eixo) * suaveEntre(k, .78, .93);
+    const b = y0 - meia + corte, t = y0 + meia, m = (b + t) / 2, h = (t - b) / 2 * fim * (.72 + .28 * ini); return [m - h, m + h];
+  };
+  const volume = (u) => .088 + .014 * Math.sin((u - A) / L * Math.PI), vinco = (u) => suaveEntre(u, A + .5, A + 1.05) * suaveEntre(u, -.36, -.8);
+  // faixas do corte transversal: cada uma tem normais próprias, por isso as quinas ficam vivas
+  const tira = (l, de, ate, passos = 1) => {
+    const pos = [], uv = [], idx = [];
+    for (let a = 0; a <= NU; a++) { const u = A + L * (.5 - .5 * Math.cos(a / NU * Math.PI)), p = de(u), q = ate(u);
+      for (let b = 0; b <= passos; b++) { const f = b / passos, y = p[0] + (q[0] - p[0]) * f, z = p[1] + (q[1] - p[1]) * f; pos.push(u, y, l * z); uv.push(u * 4.6, y * 4.6); } }
+    for (let a = 0; a < NU; a++) for (let b = 0; b < passos; b++) { const p = a * (passos + 1) + b, q = p + passos + 1; l > 0 ? idx.push(p, q, p + 1, q, q + 1, p + 1) : idx.push(p, p + 1, q, q, p + 1, q + 1); }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g;
+  };
+  const envCabo = reflexoAco(THREE, renderer, 0x0d0e10), trama = criarCarbono(THREE), grao = escovado(THREE, 256, 256, 900, 170, 40);
+  const anodizado = new THREE.MeshPhysicalMaterial({ color: 0x2b2d31, metalness: .8, roughness: .46, roughnessMap: grao, envMap: envCabo, envMapIntensity: .75, clearcoat: .12, clearcoatRoughness: .5 });
+  const carbono = new THREE.MeshPhysicalMaterial({ map: trama.cor, bumpMap: trama.relevo, bumpScale: .25, metalness: .35, roughness: .5, envMap: envCabo, envMapIntensity: .6, clearcoat: .35, clearcoatRoughness: .3 });
+  const quina = new THREE.MeshStandardMaterial({ color: 0xc3c8cf, metalness: 1, roughness: .24, envMap: envCabo, envMapIntensity: .95 }), quinaBaixa = quina.clone(); quinaBaixa.color.set(0x767b83);
+  const CH = .017, em = (f, z) => (u) => { const [b, t] = bordas(u), m = (b + t) / 2, h = (t - b) / 2; return [m + h * f, z(u)]; };
+  const topoZ = (u) => Z0 + volume(u), recuo = (q, n) => (u) => { const [b, t] = bordas(u), h = Math.max(0, (t - b) / 2 - n * CH), m = (b + t) / 2; return [m + q * h, 0]; };
+  const borda = (q, n, z) => (u) => [recuo(q, n)(u)[0], z(u)];
+  for (const l of [1, -1]) {
+    const lateral = (u) => Z0 + volume(u) - CH, larg = (u) => .46 * vinco(u), piso = (u) => topoZ(u) - .042 * vinco(u), meio = (f, z) => em(f, z);
+    const g1 = (sin, k) => (u) => { const [b, t] = bordas(u), m = (b + t) / 2, h = (t - b) / 2; return [m + sin * h * larg(u) * k, k === 1 ? topoZ(u) : piso(u)]; };
+    add(tira(l, borda(-1, 0, () => Z0), borda(-1, 0, lateral)), anodizado);
+    add(tira(l, borda(-1, 0, lateral), borda(-1, 1, topoZ)), quinaBaixa);
+    add(tira(l, borda(-1, 1, topoZ), g1(-1, 1), 4), anodizado);
+    add(tira(l, g1(-1, 1), g1(-1, .8), 2), quinaBaixa);
+    add(tira(l, g1(-1, .8), g1(1, .8), 6), carbono);
+    add(tira(l, g1(1, .8), g1(1, 1), 2), anodizado);
+    add(tira(l, g1(1, 1), borda(1, 1, topoZ), 4), anodizado);
+    add(tira(l, borda(1, 1, topoZ), borda(1, 0, lateral)), quina);
+    add(tira(l, borda(1, 0, lateral), borda(1, 0, () => Z0)), anodizado);
+    add(tira(-l, borda(-1, 0, () => -Z0), borda(1, 0, () => -Z0)), anodizado); // face interna
+  }
+  { // espaçador que une as talas na cauda
+    const f = new THREE.Shape(), t = [], b = []; for (let i = 0; i <= 20; i++) { const u = A + .03 + i * .02, [y0, y1] = bordas(u); t.push([u, y1 - .012]); b.unshift([u, y0 + .012]); }
+    [...t, ...b].forEach(([p, q], i) => i ? f.lineTo(p, q) : f.moveTo(p, q)); add(new THREE.ExtrudeGeometry(f, { depth: Z0 * 2, bevelEnabled: false }), anodizado, 0, 0, -Z0);
+  }
+  // parafuso de eixo Torx em aço escovado escuro
+  const acoEscuro = new THREE.MeshStandardMaterial({ color: 0x6d7279, roughness: .42, metalness: 1, roughnessMap: escovado(THREE, 128, 128, 500, 190, 60), envMap: envCabo, envMapIntensity: .95 }), furo = new THREE.MeshStandardMaterial({ color: 0x050506, roughness: .8, metalness: .3 });
+  add(new THREE.CylinderGeometry(.03, .03, .36, 24), acoEscuro).rotation.x = Math.PI / 2;
+  for (const l of [1, -1]) { const p = torx(THREE, .105, acoEscuro, quina, furo); p.position.set(0, 0, l * (topoZ(0) + .006)); if (l < 0) p.rotation.y = Math.PI; p.rotation.z = .2; g.add(p); }
+  // brilho que corre pelo fio
+  const c2 = document.createElement("canvas"); c2.width = c2.height = 256; const y = c2.getContext("2d"); y.translate(128, 128);
+  for (const [w, h] of [[126, 5], [5, 126], [24, 24]]) { y.save(); y.scale(w, h); const q = y.createRadialGradient(0, 0, 0, 0, 0, 1); q.addColorStop(0, "rgba(255,250,238,1)"); q.addColorStop(1, "rgba(255,226,180,0)"); y.fillStyle = q; y.fillRect(-1, -1, 2, 2); y.restore(); }
+  const brilho = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c2), transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending }));
+  brilho.position.set(1.2, -.25, .05); lam.add(brilho);
+  g.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+  return { grupo: g, lam, brilho, bordas, contorno, faixaCabo: [A, B], faixaLamina: [X0, X1] };
+}
+
+function Navalha3D({ prog, palco, vaga }) {
+  return <Cena alvo={palco} className="z-10" reserva={<div className="absolute inset-0 grid place-items-center px-6"><Navalha /></div>} montar={(THREE, { cena, caixa, renderer }) => {
+    const { grupo, lam, brilho, bordas, contorno, faixaCabo, faixaLamina } = criarNavalha(THREE, renderer), pivo = new THREE.Group(); pivo.add(grupo); cena.add(pivo);
+    cena.userData.quente.color.set(0xfff1e2); cena.userData.quente.intensity = 9; cena.userData.chave.color.set(0xfffaf3); // luz de estúdio neutra
+    sombrear(THREE, renderer, cena, 6); // cabo e lâmina fazem sombra um no outro
+    const po = poeira(THREE, 150, 11, 6), atm = atmosfera(THREE); cena.add(po, atm);
+    // sombra que a navalha projeta sobre as letras
+    const silhueta = (pai, [u0, u1], perfil, forca) => { // o contorno da própria peça, desfocado
+      const M = .8, E = 110, y0 = -1.5, c = document.createElement("canvas"); c.width = (u1 - u0 + 2 * M) * E; c.height = 3 * E; const x = c.getContext("2d"), pt = (u, y) => [(u - u0 + M) * E - 3000, (y - y0) * E];
+      x.fillStyle = "#000"; x.shadowOffsetX = 3000;
+      for (const [raio, a] of [[46, forca * .75], [16, forca]]) { x.shadowBlur = raio; x.shadowColor = `rgba(0,0,0,${a})`; x.beginPath(); for (let i = 0; i <= 60; i++) x.lineTo(...pt(u0 + (u1 - u0) * i / 60, perfil(u0 + (u1 - u0) * i / 60)[1])); for (let i = 60; i >= 0; i--) x.lineTo(...pt(u0 + (u1 - u0) * i / 60, perfil(u0 + (u1 - u0) * i / 60)[0])); x.fill(); }
+      const t = new THREE.CanvasTexture(c); t.flipY = false; const mt = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, side: THREE.DoubleSide });
+      const eixo = new THREE.Group(), q = new THREE.Mesh(new THREE.PlaneGeometry(u1 - u0 + 2 * M, 3), mt); q.position.set((u0 + u1) / 2, 0, 0); q.renderOrder = -1; eixo.add(q); pai.add(eixo); return { eixo, mt };
+    };
+    const sCabo = silhueta(grupo, faixaCabo, bordas, .6), sLam = silhueta(lam, faixaLamina, (x) => [contorno(x)[1], contorno(x)[0]], .5);
+    const projeta = (s, giro) => { const x = .1, y = -.24; s.eixo.position.set(x * Math.cos(giro) + y * Math.sin(giro), y * Math.cos(giro) - x * Math.sin(giro), -.32); }; // a luz vem sempre do alto
+    const segue = new THREE.PointLight(0xfffaf2, 9, 14); cena.add(segue);
+    const foco = new THREE.Vector3(); let retrato = false, esc = 1, yc = 0;
+    return {
+      medir(w, h, k) {
+        const c = caixa.getBoundingClientRect(), v = vaga.current.getBoundingClientRect();
+        retrato = w < 768; yc = (h / 2 - (v.top - c.top + v.height / 2)) * k;
+        esc = retrato ? Math.min(w * k / 6.4, v.height * k / 2.7) : Math.min(w * k / 8, v.height * k / .74);
+      },
+      quadro(t, dt, m) {
+        const p = prog.current, voo = suaveEntre(p, .52, .84), alinha = suaveEntre(p, .48, .62), solto = 1 - alinha; // voo: a câmera mergulha na gravação da lâmina
+        const ent = PARADO ? 1 : 1 - (1 - limita(t / 1.5)) ** 4; // entra deslizando pela esquerda
+        const abre = suaveEntre(p, .02, .46), meio = Math.sin(abre * Math.PI), bal = PARADO ? 0 : Math.sin(t * .9) * .045, flutua = PARADO ? 0 : Math.sin(t * 1.4) * .07;
+        const espia = PARADO ? 0 : (1 - abre) * .035 * (1 + Math.sin(t * 1.25)); // fechada, a lâmina respira dentro do cabo
+        lam.rotation.z = -Math.PI + abre * (Math.PI - (retrato ? 1 : .12)) + espia; // e sai conforme a rolagem
+        grupo.position.x = 1.7 * (1 - abre) + .15 * abre;
+        pivo.scale.setScalar(esc * (1.12 - .12 * abre));
+        pivo.position.set((retrato ? -.45 * esc * abre : 0) - (1 - ent) * 7, yc + esc * (retrato ? .95 * abre : -.05 * abre + .25 * meio) + flutua * esc * solto, 0);
+        const incl = (retrato ? .78 : .1) - (1 - abre) * (retrato ? .75 : .2) + bal;
+        pivo.rotation.set((.22 * (1 - abre) + m.y * .22 + bal) * solto, (-.4 * (1 - abre) + .1 * abre + m.x * .35 + meio * .3) * solto - (1 - ent) * 1.6, incl * solto - lam.rotation.z * alinha);
+        if (voo > 0) { // leva o nome gravado ao centro da tela enquanto a distância até a câmera encolhe
+          pivo.updateWorldMatrix(true, true); lam.localToWorld(foco.set(2.18, .09, 0));
+          pivo.position.x -= foco.x * alinha; pivo.position.y -= foco.y * alinha; pivo.position.z = 11 - 11 * (1.02 * esc / 11) ** voo - foco.z * voo;
+        }
+        segue.intensity = 9 * (1 - voo);
+        const b = suaveEntre(p, .4, .58); brilho.position.x = 1.15 + b * 2;
+        brilho.scale.setScalar(Math.sin(b * Math.PI) * 1.5 + (b >= .99 && !PARADO ? Math.max(0, Math.sin(t * 1.4)) ** 12 * 1.1 : 0) + .001);
+        segue.position.set(m.x * 4 + Math.sin(t * .5) * 1.5, 2.4 - m.y * 2, 4.6);
+        pivo.visible = p < .93; po.anima(t, dt); atm.anima(t, m); sCabo.mt.opacity = sLam.mt.opacity = solto; projeta(sCabo, pivo.rotation.z); projeta(sLam, pivo.rotation.z + lam.rotation.z);
+      },
+    };
+  }} />;
+}
+
+/* ───────────── Tesoura e pente 3D ───────────── */
+function Tesoura3D() {
+  return <Cena reserva={<Scissors size={120} strokeWidth={1} className="absolute inset-0 m-auto text-ouro" />} montar={(THREE, { cena, caixa }) => {
+    const M = materiais(THREE), g = new THREE.Group(), add = peca(THREE, g); cena.add(g);
+    const metade = (s) => {
+      const h = new THREE.Group(); g.add(h);
+      const f = new THREE.Shape(); f.moveTo(-.15 * s, -.22); f.lineTo(-.15 * s, .35); f.quadraticCurveTo(-.12 * s, 1.6, .0, 2.55); f.lineTo(.045 * s, 2.5); f.quadraticCurveTo(.2 * s, 1.4, .18 * s, .35); f.lineTo(.16 * s, -.22); f.closePath();
+      add(new THREE.ExtrudeGeometry(f, { depth: .035, bevelEnabled: true, bevelSize: .022, bevelThickness: .022, bevelSegments: 4 }), M.cromo, 0, 0, s * .045 - .018, h);
+      const v = (x, y) => new THREE.Vector3(x * s, y, s * .03);
+      add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([v(0, -.05), v(-.05, -.5), v(-.17, -1), v(-.24, -1.42)]), 40, .1, 18), M.cromo, 0, 0, 0, h);
+      add(new THREE.TorusGeometry(.105, .03, 14, 36), M.cobre, -.17 * s, -1, s * .03, h).rotation.x = Math.PI / 2;
+      const anel = add(new THREE.TorusGeometry(.36, .085, 20, 64), M.ouro, -.47 * s, -1.72, s * .03, h); anel.scale.y = 1.16;
+      if (s < 0) add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([v(-.62, -2.08), v(-.74, -2.3), v(-.95, -2.42)]), 20, .055, 14), M.ouro, 0, 0, 0, h);
+      return h;
+    };
+    const a = metade(1), b = metade(-1);
+    for (const z of [.1, -.1]) add(new THREE.CylinderGeometry(.11, .125, .07, 40), M.cobre, 0, 0, z).rotation.x = Math.PI / 2;
+    add(new THREE.BoxGeometry(.15, .024, .01), M.preto, 0, 0, .137).rotation.z = .6;
+    // pente
+    const pente = new THREE.Group(); cena.add(pente); const ap = peca(THREE, pente);
+    ap(new THREE.CapsuleGeometry(.12, 4, 10, 24), M.ouro).scale.z = .55; ap(new THREE.BoxGeometry(.035, 3.7, .02), M.preto, 0, 0, .062);
+    const n = 58, dentes = new THREE.InstancedMesh(new THREE.ConeGeometry(.026, .5, 8), M.ouro, n), o = new THREE.Object3D();
+    for (let i = 0; i < n; i++) { o.position.set(.34, -1.98 + i * 3.96 / (n - 1), 0); o.rotation.z = -Math.PI / 2; o.scale.x = i < n / 2 ? 1.25 : .8; o.updateMatrix(); dentes.setMatrixAt(i, o.matrix); }
+    pente.add(dentes);
+    let p = .4;
+    return {
+      medir(w, h, k) { const e = Math.min(h * k / 4.9, w * k / 5.4); g.scale.setScalar(e); pente.scale.setScalar(e); pente.position.set(e * -1.1, .1 * e, -1 * e); g.position.set(.35 * e, .1 * e, 0); },
+      quadro(t, dt, m) {
+        p += ((PARADO ? .5 : passagem(caixa)) - p) * (1 - Math.exp(-dt * 6));
+        const corte = PARADO ? .5 : (.5 + .5 * Math.sin(t * 1.3)) ** 2, ab = .06 + .3 * corte; a.rotation.z = -ab; b.rotation.z = ab;
+        g.rotation.set(.12 + m.y * .3, -.5 + p * 1.1 + m.x * .5, .95 - p * .5);
+        pente.rotation.set(m.y * .2, .5 - p * .8 + m.x * .3, .55 + p * .4);
+      },
+    };
+  }} />;
+}
+
+/* ───────────── Cadeira de barbeiro 3D ───────────── */
+function Cadeira3D() {
+  return <Cena reserva={<Cadeira />} montar={(THREE, { cena, camera, caixa }) => {
+    const M = materiais(THREE), tudo = new THREE.Group(), g = new THREE.Group(); cena.add(tudo); camera.position.y = 0;
+    const base = tablado(THREE, M); base.scale.set(1.75, 1, 1.75); base.position.y = -2.3; tudo.add(base);
+    const fixo = new THREE.Group(); tudo.add(fixo, g); const af = peca(THREE, fixo), add = peca(THREE, g);
+    const couro = new THREE.MeshPhysicalMaterial({ color: 0x4d2615, roughness: .42, clearcoat: .45, clearcoatRoughness: .35 });
+    const couroEsc = new THREE.MeshPhysicalMaterial({ color: 0x2a150b, roughness: .5, clearcoat: .3, clearcoatRoughness: .4 });
+    const caixaR = (w, h, d, r = .1, b = .05) => {
+      const s = new THREE.Shape(), x = w / 2 - b, y = h / 2 - b; r = Math.min(r, x, y);
+      s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.quadraticCurveTo(x, -y, x, -y + r); s.lineTo(x, y - r); s.quadraticCurveTo(x, y, x - r, y); s.lineTo(-x + r, y); s.quadraticCurveTo(-x, y, -x, y - r); s.lineTo(-x, -y + r); s.quadraticCurveTo(-x, -y, -x + r, -y);
+      const q = new THREE.ExtrudeGeometry(s, { depth: d - 2 * b, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 6, curveSegments: 12 }); q.translate(0, 0, -d / 2 + b); return q;
+    };
+    const V = (x, y, z) => new THREE.Vector3(x, y, z), tubo = (pts, r, mat, dest = g) => peca(THREE, dest)(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, r, 16), mat);
+    // base cromada, coluna hidráulica e pedal
+    af(new THREE.LatheGeometry([[0, .3], [.2, .3], [.3, .24], [.5, .16], [.9, .1], [1.04, .05], [1.06, 0]].reverse().map(([a, b]) => new THREE.Vector2(a, b)), 96), M.cromo, 0, -2.29);
+    af(new THREE.TorusGeometry(1.05, .035, 14, 96), M.cobre, 0, -2.26).rotation.x = Math.PI / 2;
+    af(new THREE.CylinderGeometry(.24, .26, .75, 48), M.cromo, 0, -1.68); af(new THREE.CylinderGeometry(.3, .3, .1, 48), M.cobre, 0, -1.42);
+    tubo([V(.2, -1.75, 0), V(.7, -1.72, .1), V(1.05, -1.6, .15)], .04, M.cromo, fixo); af(new THREE.CapsuleGeometry(.07, .2, 8, 18), M.preto, 1.1, -1.58, .16).rotation.z = Math.PI / 2;
+    // assento
+    add(new THREE.CylinderGeometry(.17, .17, 1, 40), M.cromo, 0, -1.25);
+    add(caixaR(1.5, .14, 1.4, .06), M.cromo, 0, -.86);
+    add(caixaR(1.72, .4, 1.62, .16, .09), couro, 0, -.6, .02);
+    for (const y of [-.74, -.46]) for (const z of [.835]) add(new THREE.CapsuleGeometry(.014, 1.42, 6, 10), M.ouro, 0, y, z).rotation.z = Math.PI / 2;
+    for (let i = -2; i <= 2; i++) { const q = add(new THREE.CapsuleGeometry(.145, 1.05, 10, 24), couro, i * .29, -.42, .05); q.rotation.x = Math.PI / 2; q.scale.z = .42; }
+    // encosto reclinável com gomos e apoio de cabeça
+    const enc = new THREE.Group(); enc.position.set(0, -.42, -.68); g.add(enc);
+    add(caixaR(1.6, 2.02, .3, .26, .08), couroEsc, 0, 1.02, 0, enc);
+    for (let i = -2; i <= 2; i++) { const q = add(new THREE.CapsuleGeometry(.142, 1.45, 10, 24), couro, i * .27, 1.03, .14, enc); q.scale.z = .62; }
+    for (const y of [.62, 1.42]) for (let i = -1.5; i <= 1.5; i++) add(new THREE.SphereGeometry(.028, 16, 12), M.ouro, i * .27, y, .175, enc);
+    add(caixaR(1.2, 1.5, .05, .2, .02), M.cobre, 0, 1.02, -.165, enc);
+    for (const x of [-.22, .22]) add(new THREE.CylinderGeometry(.035, .035, .6, 20), M.cromo, x, 2.15, 0, enc);
+    add(caixaR(.98, .46, .3, .18, .09), couro, 0, 2.5, .05, enc);
+    // braços
+    for (const s of [-1, 1]) {
+      tubo([V(s * .82, -.72, .5), V(s * .98, -.45, .56), V(s * .98, -.02, .55)], .05, M.cobre); tubo([V(s * .82, -.72, -.45), V(s * .98, -.45, -.45), V(s * .98, -.02, -.42)], .05, M.cobre);
+      add(caixaR(.27, .09, 1.44, .04, .03), M.cromo, s * .98, .02, .06); add(caixaR(.25, .16, 1.38, .08, .06), couro, s * .98, .13, .06);
+    }
+    // apoio dos pés
+    for (const s of [-1, 1]) tubo([V(s * .5, -.86, .6), V(s * .5, -1.05, .95), V(s * .5, -1.6, 1.25)], .045, M.cromo);
+    const pe = new THREE.Group(); pe.position.set(0, -1.66, 1.36); pe.rotation.x = .3; g.add(pe);
+    add(caixaR(1.3, .08, .52, .04, .025), M.cobre, 0, 0, 0, pe); for (let i = -2; i <= 2; i++) add(new THREE.BoxGeometry(1.1, .02, .035), M.preto, 0, .045, i * .09, pe);
+    let p = .3;
+    return {
+      medir(w, h, k) { tudo.scale.setScalar(Math.min(h * k / 5.6, w * k / 4)); },
+      quadro(t, dt, m) {
+        p += ((PARADO ? .5 : passagem(caixa)) - p) * (1 - Math.exp(-dt * 5));
+        tudo.rotation.set(.2 + m.y * .08, 0, 0);
+        const giro = -1.75 + p * 2.5 + m.x * .5 + (PARADO ? 0 : Math.sin(t * .5) * .08); g.rotation.y = giro; fixo.rotation.y = giro * .15;
+        g.position.y = suaveEntre(p, .2, .6) * .3 - .06; enc.rotation.x = -.08 - suaveEntre(p, .35, .75) * .24; // sobe e reclina
+      },
+    };
+  }} />;
+}
+
+/* ───────────── Componentes de apoio ───────────── */
+function Revela({ children, className = "", atraso = 0 }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ref.current.classList.add("on"); io.disconnect(); } }, { rootMargin: "0px 0px -8% 0px" });
+    io.observe(ref.current); return () => io.disconnect();
+  }, []);
+  return <div ref={ref} style={{ "--d": atraso + "ms" }} className={"revela " + className}>{children}</div>;
+}
+const Ext = ({ children, ...p }) => <a target="_blank" rel="noopener noreferrer" {...p}>{children}</a>;
+const BTN = "inline-flex min-h-13 items-center justify-center gap-2.5 rounded-md px-6 py-3 text-base font-semibold transition";
+const VAZADO = BTN + " border border-ouro/60 bg-fosco/70 text-osso hover:border-ouro hover:bg-tabua";
+const SECAO = "mx-auto w-full max-w-[1240px] px-5 md:px-8";
+const TITULO = "font-display text-5xl leading-[.95] text-balance text-osso md:text-7xl";
+
+/* ───────────── Rolagem ───────────── */
+let lenis = null;
+if (window.Lenis && !PARADO) {
+  lenis = new Lenis({ lerp: .11, wheelMultiplier: 1 });
+  const passo = (t) => { lenis.raf(t); requestAnimationFrame(passo); }; requestAnimationFrame(passo);
+}
+document.addEventListener("click", (e) => {
+  const a = e.target.closest?.('a[href^="#"]'), d = a && document.getElementById(a.getAttribute("href").slice(1)); if (!d) return;
+  e.preventDefault(); lenis ? lenis.scrollTo(d, { offset: d.id === "inicio" ? 0 : -40, duration: 1.4 }) : d.scrollIntoView();
+});
+
+/* Título que sobe palavra por palavra */
+function Titulo({ children, className = "" }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ref.current.classList.add("on"); io.disconnect(); } }, { rootMargin: "0px 0px -12% 0px" });
+    io.observe(ref.current); return () => io.disconnect();
+  }, []);
+  return <h2 ref={ref} className={"titulo " + TITULO + " " + className}>{children.split(" ").map((p, i) => <React.Fragment key={i}><span className="masc"><span style={{ "--i": i }}>{p}</span></span>{" "}</React.Fragment>)}</h2>;
+}
+
+/* Faixa de cobre que corre com o tempo e acelera com a rolagem */
+function Faixa() {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (PARADO) return;
+    let raf, x = 0, ult = scrollY, ant = performance.now(), vel = 0;
+    const f = (n) => {
+      const dt = Math.min(.1, (n - ant) / 1000), d = scrollY - ult; ant = n; ult = scrollY; vel += (d - vel) * .15;
+      const meio = ref.current.scrollWidth / 2; x = (x + dt * 55 + vel * .9) % meio; if (x < 0) x += meio;
+      ref.current.style.transform = `translateX(${-x}px)`; raf = requestAnimationFrame(f);
+    };
+    raf = requestAnimationFrame(f); return () => cancelAnimationFrame(raf);
+  }, []);
+  const itens = ["Corte Masculino", "Barba Terapia", "Corte + Barba", "Alinhamento", "Corte Kids", "Sobrancelha"];
+  return (
+    <div aria-hidden="true" className="metal relative z-10 overflow-hidden py-3.5">
+      <div ref={ref} className="flex w-max will-change-transform">
+        {[0, 1, 2, 3].map((k) => <div key={k} className="flex shrink-0">{itens.map((n) => <span key={n} className="flex items-center gap-7 pr-7 font-display text-4xl leading-none whitespace-nowrap md:text-5xl">{n}<Scissors size={26} strokeWidth={1.8} /></span>)}</div>)}
+      </div>
+    </div>
+  );
+}
+
+/* Abertura em três tempos, guiada pela rolagem: a navalha abre, a câmera mergulha na lâmina gravada e a chamada surge do aço */
+function Hero() {
+  const secao = useRef(null), palco = useRef(null), vaga = useRef(null), nome = useRef(null), lente = useRef(null), fundo = useRef(null), luz = useRef(null), rodape = useRef(null), chamada = useRef(null);
+  const prog = useRef(PARADO ? .5 : 0);
+  useEffect(() => {
+    if (PARADO) return;
+    const mostra = (el, v, y) => Object.assign(el.style, { opacity: v, transform: `translateY(${y}px)`, visibility: v < .03 ? "hidden" : "visible" });
+    let raf, ant = 0, ult = -1, brilhoAnt = 0;
+    const andar = (forca) => {
+      const p = prog.current; if (!forca && Math.abs(p - ult) < .0002) return; ult = p;
+      const z = suaveEntre(p, .52, .84), some = suaveEntre(p, .56, .7);
+      nome.current.style.transform = `scale(${1 + z * .5})`; nome.current.style.opacity = 1 - some; nome.current.style.visibility = some > .99 ? "hidden" : "visible";
+      lente.current.style.opacity = 1 - suaveEntre(p, .81, .92);
+      fundo.current.style.transform = `scale(${1.02 + z * .45})`; luz.current.style.opacity = .35 + .65 * suaveEntre(p, .03, .5);
+      mostra(rodape.current, 1 - suaveEntre(p, .47, .56), 0);
+      const c = chamada.current; c.style.visibility = p < .845 ? "hidden" : "visible";
+      [...c.firstElementChild.children].forEach((el, i) => { const f = suaveEntre(p, .845 + i * .022, .905 + i * .022); el.style.opacity = f; el.style.transform = `translateY(${(1 - f) * 44}px) scale(${.92 + .08 * f})`; });
+    };
+    const laco = (n) => {
+      const dt = Math.min(.1, (n - ant) / 1000); ant = n; const r = secao.current.getBoundingClientRect();
+      if (r.bottom > -200) { prog.current += (limita(-r.top / Math.max(1, r.height - palco.current.clientHeight)) - prog.current) * (1 - Math.exp(-dt * 7)); andar();
+        // reflexo do letreiro: acompanha a navalha e, com a página parada, passa sozinho
+        const p = prog.current, sozinho = -30 + limita(((n / 1000) % 5) / 1.7) * 160, g = p > .03 && p < .56 ? -20 + suaveEntre(p, .04, .5) * 140 : sozinho;
+        if (Math.abs(g - brilhoAnt) > .2) { brilhoAnt = g; (p > .8 ? chamada : nome).current.style.setProperty("--p", g + "%"); }
+      }
+      raf = requestAnimationFrame(laco);
+    };
+    andar(true); raf = requestAnimationFrame(laco);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  const conteudo = (
+    <div className="mx-auto flex max-w-[1180px] flex-col items-center px-5 text-center">
+      <p className="mb-4 flex items-center gap-2 rounded-full border border-ouro/50 bg-fosco/70 px-4 py-1.5 text-[15px] text-ouro"><MapPin size={16} />Iporá - Goiás</p>
+      <p className="font-display text-[29vw] leading-[.92] uppercase md:text-[min(13.5vw,30vh)]"><span className="fio inline-block">Armazém</span> <span className="fio ouro inline-block">do Homem</span></p>
+      <p className="mt-4 max-w-[34ch] text-xl leading-snug font-medium text-balance md:max-w-[60ch] md:text-2xl">Mais que uma barbearia, uma experiência de autocuidado em <span className="whitespace-nowrap">Iporá-GO</span></p>
+      <p className="mt-2.5 text-lg text-osso/90">Rua Lázaro Vieira, 842, Centro - Iporá-GO</p>
+      <div className="mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+        <Ext href={AGENDAR} className={BTN + " metal"}><MessageCircle size={20} />Agendar pelo WhatsApp</Ext>
+        <a href="#localizacao" className={VAZADO}><MapPin size={20} />Ver Localização</a>
+      </div>
+    </div>
+  );
+  return (
+    <section id="inicio" ref={secao} className="relative bg-fosco" style={{ height: PARADO ? "auto" : "360svh" }}>
+      <div ref={palco} className={(PARADO ? "relative" : "sticky top-0") + " isolate flex h-svh min-h-[540px] flex-col overflow-hidden pt-16"}>
+        <div ref={fundo} aria-hidden="true" className="absolute inset-0 -z-10"><div className="respira absolute -inset-[3%] bg-cover bg-center" style={{ backgroundImage: fundoFoto("salao") }} /></div>
+        <div aria-hidden="true" className="absolute inset-0 -z-10" style={{ background: "radial-gradient(95% 90% at 50% 48%,rgba(21,16,12,.3) 10%,rgba(14,11,9,.9) 100%),linear-gradient(transparent 70%,#151210)" }} />
+        <div ref={luz} aria-hidden="true" className="absolute inset-0 -z-10"><div className="brasa absolute inset-0" style={{ background: "radial-gradient(65% 55% at 50% 48%,rgba(240,168,98,.5),transparent 72%)" }} /></div>
+        <h1 ref={nome} className="flex flex-1 flex-col items-center pt-3 text-center font-display uppercase will-change-transform md:pt-9">
+          <span className="fio text-[33vw] leading-[.9] md:text-[min(20vw,31vh)] md:tracking-[.02em]">Armazém</span>
+          <span ref={vaga} aria-hidden="true" className="block min-h-24 w-full flex-1 md:min-h-16" />
+          <span className="fio ouro text-[31vw] leading-[.9] md:text-[min(20vw,31vh)] md:tracking-[.02em]"> do Homem</span>
+        </h1>
+        <div ref={lente} className="pointer-events-none absolute inset-0 z-10"><Navalha3D prog={prog} palco={palco} vaga={vaga} /></div>
+        <div ref={rodape} className="relative z-20 mx-auto flex w-full max-w-[1400px] flex-col items-center gap-4 px-5 pt-3 pb-6 md:flex-row md:items-end md:justify-between md:px-10 md:pb-8">
+          <p className="text-center text-base leading-snug text-osso/90 md:text-left">Rua Lázaro Vieira, 842, Centro<br />Segunda a Sábado, das 09h às 19h</p>
+          {!PARADO && <p className="flex items-center gap-2 text-[15px] text-osso/90">Role para abrir a navalha<ChevronDown size={22} className="desce text-ouro" /></p>}
+          <Ext href={AGENDAR} className={BTN + " metal w-full md:hidden"}><MessageCircle size={20} />Agendar pelo WhatsApp</Ext>
+        </div>
+        {!PARADO && <div ref={chamada} className="absolute inset-0 z-30 grid place-items-center pt-16" style={{ visibility: "hidden" }}>{conteudo}</div>}
+      </div>
+      {PARADO && <div className="py-20">{conteudo}</div>}
+    </section>
+  );
+}
+
+/* Botão de WhatsApp que acompanha a página depois da abertura */
+function BotaoFlutuante() {
+  const [v, setV] = useState(false);
+  useEffect(() => { const f = () => setV(document.getElementById("corte").getBoundingClientRect().top < innerHeight * .6 && scrollY + innerHeight < document.documentElement.scrollHeight - 260); f(); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
+  return <Ext href={AGENDAR} aria-label="Agendar pelo WhatsApp" tabIndex={v ? 0 : -1} className={"metal pulsa fixed right-4 bottom-4 z-40 grid size-14 place-items-center rounded-full transition duration-500 md:right-7 md:bottom-7 " + (v ? "" : "pointer-events-none translate-y-24 opacity-0")}><MessageCircle size={26} /></Ext>;
+}
+
+function Navbar() {
+  const [aberto, setAberto] = useState(false), [ativo, setAtivo] = useState(""), barra = useRef(null);
+  useEffect(() => {
+    const f = () => {
+      const d = document.documentElement; barra.current.style.transform = `scaleX(${scrollY / Math.max(1, d.scrollHeight - innerHeight)})`;
+      let a = ""; for (const [, h] of LINKS) if (document.querySelector(h).getBoundingClientRect().top < innerHeight * .45) a = h; setAtivo(a);
+    };
+    f(); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f);
+  }, []);
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-osso/10 bg-fosco/60 backdrop-blur-xl backdrop-saturate-150">
+      <nav aria-label="Principal" className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-4 px-5 md:px-8">
+        <a href="#inicio" className="text-osso"><span className="block font-display text-[28px] leading-none whitespace-nowrap">Armazém do Homem</span><span className="block text-[13px] leading-tight text-ouro">Barbearia em Iporá-GO</span></a>
+        <div className="hidden items-center gap-7 md:flex">
+          {LINKS.map(([n, h]) => <a key={h} href={h} aria-current={ativo === h ? "true" : undefined} className="rota relative py-3 text-osso/85 transition hover:text-ouro aria-[current]:text-ouro">{n}</a>)}
+          <Ext href={INSTAGRAM} aria-label={"Instagram " + HANDLE} className="inline-flex min-h-11 items-center gap-2 rounded-md border border-ouro/50 px-3.5 text-ouro transition hover:bg-ouro hover:text-fosco">
+            <Instagram size={19} /><span className="hidden text-[15px] lg:inline">{HANDLE}</span>
+          </Ext>
+          <Ext href={AGENDAR} className="metal hidden min-h-11 items-center rounded-md px-4 text-[15px] font-semibold lg:inline-flex">Agendar Horário</Ext>
+        </div>
+        <div className="flex items-center gap-1 md:hidden">
+          <Ext href={INSTAGRAM} aria-label={"Instagram " + HANDLE} className="grid size-11 place-items-center text-ouro"><Instagram size={23} /></Ext>
+          <button id="menu" type="button" aria-expanded={aberto} aria-label={aberto ? "Fechar menu" : "Abrir menu"} onClick={() => setAberto(!aberto)} className="grid size-11 place-items-center text-osso">
+            {aberto ? <X /> : <Menu />}
+          </button>
+        </div>
+      </nav>
+      <div ref={barra} aria-hidden="true" className="barra absolute inset-x-0 -bottom-px h-[3px]" />
+      {aberto && (
+        <div className="border-t border-osso/10 bg-fosco px-5 pt-2 pb-5 md:hidden">
+          {LINKS.map(([n, h]) => <a key={h} href={h} onClick={() => setAberto(false)} className="block border-b border-osso/10 py-3.5 text-lg">{n}</a>)}
+          <Ext href={AGENDAR} className={BTN + " metal mt-5 w-full"}><MessageCircle size={20} />Agendar pelo WhatsApp</Ext>
+        </div>
+      )}
+    </header>
+  );
+}
+
+/* A máquina 3D entre as palavras, na cena do corte */
+function CenaCorte() {
+  const alvo = useRef(null), vaga = useRef(null), parede = useRef(null), esq = useRef(null), dir = useRef(null);
+  return (
+    <section id="corte" ref={alvo} className="relative isolate flex min-h-svh flex-col overflow-hidden bg-fosco pt-16 md:min-h-[max(100svh,600px)]">
+      <div ref={parede} aria-hidden="true" className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: fundoFoto("cadeira"), transform: "scale(1.08)" }} />
+      <div aria-hidden="true" className="absolute inset-0" style={{ background: "radial-gradient(60% 62% at 50% 42%,rgba(226,150,86,.26),transparent 70%),radial-gradient(90% 85% at 50% 42%,transparent 30%,rgba(14,11,9,.9) 100%),linear-gradient(#151210,transparent 14%,transparent 68%,#151210)" }} />
+      <h2 className="relative z-10 flex flex-1 flex-col items-center pt-5 font-display uppercase md:grid md:grid-cols-[1fr_15vw_1fr] md:items-center md:px-[2vw] md:pt-0">
+        <span ref={esq} className="nome text-[42vw] leading-[.92] md:justify-self-end md:text-[15.5vw]">Corte</span>
+        <span ref={vaga} aria-hidden="true" className="-my-[7vw] block min-h-72 w-full flex-1 md:my-0 md:h-[calc(100%-5rem)] md:self-start md:translate-y-6" />
+        <span ref={dir} className="nome text-[33vw] leading-[.92] md:justify-self-start md:text-[13vw]"> na régua</span>
+      </h2>
+      <Palco3D alvo={alvo} vaga={vaga} parede={parede} esq={esq} dir={dir} />
+      <div className="relative z-30 mx-auto flex w-full max-w-[1400px] flex-col gap-5 px-5 pt-3 pb-7 md:flex-row md:items-end md:justify-between md:px-10 md:pb-10">
+        <p className="mx-auto max-w-[34ch] text-center text-[17px] leading-snug text-osso md:mx-0 md:max-w-[28ch] md:text-left lg:text-xl">Do clássico ao degradê, com acabamento limpo em cada detalhe.</p>
+        <Ext href={agendarServico("Corte Masculino")} className={BTN + " metal"}><MessageCircle size={20} />Agendar Corte Masculino</Ext>
+      </div>
+    </section>
+  );
+}
+
+const Navalha = () => (
+  <svg viewBox="0 0 520 250" aria-hidden="true" className="h-auto w-full max-w-[520px]">
+    <defs>
+      <linearGradient id="aco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8f9399" /><stop offset=".35" stopColor="#f7f8fa" /><stop offset=".55" stopColor="#a7acb3" /><stop offset="1" stopColor="#eef0f3" /></linearGradient>
+      <linearGradient id="cabo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3b3e44" /><stop offset=".35" stopColor="#1d1f22" /><stop offset="1" stopColor="#08090a" /></linearGradient>
+      <linearGradient id="fioLuz" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity=".25" /><stop offset=".6" stopColor="#fff" stopOpacity=".95" /><stop offset="1" stopColor="#cfd4da" stopOpacity=".5" /></linearGradient>
+      <pattern id="carbono" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)"><rect width="6" height="6" fill="#141518" /><rect width="3" height="3" fill="#2b2d31" /><rect x="3" y="3" width="3" height="3" fill="#24262a" /></pattern>
+      <filter id="sombraCabo" x="-10%" y="-30%" width="120%" height="190%"><feDropShadow dx="3" dy="8" stdDeviation="6" floodColor="#000" floodOpacity=".65" /></filter>
+    </defs>
+    <g transform="rotate(-24 250 175)">
+      <path d="M232 168 L262 150 L300 146 L500 142 Q516 142 514 158 L508 206 Q506 216 494 216 L318 216 Q296 214 288 196 L262 188 L236 186 Z" fill="url(#aco)" />
+      <path d="M302 200 L508 198 L506 208 Q505 216 494 216 L318 216 Q308 214 302 200Z" fill="#fff" opacity=".75" />
+      <path d="M306 158 H498" stroke="#777d84" strokeWidth="2" />
+    </g>
+    <g filter="url(#sombraCabo)">
+      <path d="M12 200 Q76 166 152 166 Q206 166 244 158 Q268 156 270 177 Q270 196 250 198 Q196 206 142 204 Q84 204 40 226 L14 212 Z" fill="url(#cabo)" />
+      <path d="M52 203 Q100 180 152 179 Q190 178 218 176 Q190 190 146 192 Q98 193 52 203Z" fill="url(#carbono)" stroke="#000" strokeWidth="1.5" />
+      <path d="M56 203 Q100 194 146 193 Q190 191 216 177" fill="none" stroke="#7d828a" strokeWidth=".8" opacity=".7" />
+      <path d="M13 200 Q76 167 152 167 Q206 167 244 159" fill="none" stroke="url(#fioLuz)" strokeWidth="1.8" />
+      <circle cx="249" cy="177" r="11.5" fill="#b9bec5" /><circle cx="249" cy="177" r="9.6" fill="#0a0a0b" /><circle cx="249" cy="177" r="8.8" fill="#6d7279" />
+      <path d="M249 172.6l1.6 1.7 2.3-.5-.6 2.2 1.6 1.7-2.3.6-.6 2.2-1.7-1.6-2.3.6.6-2.3-1.6-1.6 2.2-.7z" fill="#0a0a0b" />
+    </g>
+  </svg>
+);
+
+function Servicos() {
+  const luz = (e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--mx", e.clientX - r.left + "px"); e.currentTarget.style.setProperty("--my", e.clientY - r.top + "px"); if (e.pointerType === "mouse") { e.currentTarget.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 9 + "deg"); e.currentTarget.style.setProperty("--rx", -((e.clientY - r.top) / r.height - .5) * 9 + "deg"); } };
+  return (
+    <section id="servicos" className="bg-fosco py-20 md:py-28">
+      <div className={SECAO}>
+        <Revela className="mb-10 md:mb-14">
+          <Titulo>Escolha o serviço e chame no WhatsApp</Titulo>
+          <p className="mt-4 max-w-[60ch] text-lg text-areia">A mensagem já vai com o nome do serviço. É só combinar o melhor horário.</p>
+        </Revela>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {SERVICOS.map(({ nome, icone: Icone, texto, destaque }, i) => (
+            <Revela key={nome} atraso={(i % 3) * 90} className={"vira " + (destaque ? "sm:col-span-2 lg:row-span-2" : i === 5 ? "sm:col-span-2 lg:col-span-1" : "")}>
+              <article onPointerMove={luz} className={"card flex h-full flex-col rounded-lg p-6 " + (destaque ? "bg-cover md:p-10" : "bg-carvao hover:bg-madeira")} style={destaque ? { backgroundImage: "linear-gradient(120deg,rgba(43,26,17,.35),rgba(21,18,16,.55))," + MADEIRA } : undefined}>
+                {destaque ? <div className="relative mb-6 min-h-64 flex-1"><Tesoura3D /></div> : <Icone size={30} strokeWidth={1.6} className="icone mb-6 text-ouro" />}
+                <h3 className={"font-display leading-none " + (destaque ? "text-5xl md:text-6xl" : "text-[34px]")}>{nome}</h3>
+                <p className={"mt-3 mb-6 max-w-[46ch] text-areia " + (destaque ? "text-lg" : "")}>{texto}</p>
+                <Ext href={agendarServico(nome)} aria-label={"Agendar este serviço: " + nome}
+                  className={destaque ? BTN + " metal self-start" : "mt-auto inline-flex min-h-11 items-center gap-2 self-start border-b-2 border-cobre font-semibold text-ouro transition hover:border-osso hover:text-osso"}>
+                  <MessageCircle size={18} />Agendar este serviço
+                </Ext>
+              </article>
+            </Revela>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const Cadeira = () => (
+  <svg viewBox="0 0 420 560" role="img" aria-label="Ilustração de uma cadeira de barbeiro" className="mx-auto h-auto w-full max-w-[400px]">
+    <defs>
+      <linearGradient id="couro" x1="0" x2="1"><stop offset="0" stopColor="#7a4526" /><stop offset=".45" stopColor="#54301c" /><stop offset="1" stopColor="#2a150b" /></linearGradient>
+      <linearGradient id="crom" x1="0" x2="1"><stop offset="0" stopColor="#6e6a66" /><stop offset=".3" stopColor="#fbf6ee" /><stop offset=".55" stopColor="#8b857e" /><stop offset="1" stopColor="#d8d0c5" /></linearGradient>
+      <linearGradient id="cobr" x1="0" x2="1"><stop offset="0" stopColor="#f0c48b" /><stop offset=".5" stopColor="#c9854f" /><stop offset="1" stopColor="#7d4826" /></linearGradient>
+    </defs>
+    <ellipse cx="205" cy="532" rx="170" ry="20" fill="#0b0705" opacity=".7" />
+    <path d="M84 526 Q90 498 160 492 H250 Q320 498 326 526 Z" fill="url(#crom)" /><rect x="84" y="522" width="242" height="10" rx="5" fill="url(#cobr)" />
+    <rect x="180" y="396" width="50" height="102" fill="url(#crom)" /><rect x="170" y="436" width="70" height="14" rx="4" fill="url(#cobr)" />
+    <path d="M232 456 L306 446" stroke="url(#crom)" strokeWidth="9" strokeLinecap="round" /><circle cx="312" cy="445" r="10" fill="#1b0e08" />
+    <path d="M108 376 L62 470" stroke="url(#crom)" strokeWidth="12" strokeLinecap="round" /><path d="M24 468 H92 Q100 468 98 478 L96 486 H20 Q14 474 24 468Z" fill="url(#cobr)" />
+    <g transform="rotate(7 280 220)">
+      <rect x="262" y="40" width="14" height="60" fill="url(#crom)" /><rect x="222" y="18" width="92" height="54" rx="18" fill="url(#couro)" stroke="#c9854f" strokeWidth="4" />
+      <rect x="212" y="88" width="112" height="246" rx="24" fill="url(#couro)" stroke="#c9854f" strokeWidth="5" />
+      <path d="M240 98 V326 M268 98 V326 M296 98 V326" stroke="#200f07" strokeWidth="4" opacity=".7" /><path d="M222 116 V300" stroke="#c07a4c" strokeWidth="4" opacity=".5" strokeLinecap="round" />
+    </g>
+    <rect x="94" y="334" width="222" height="58" rx="24" fill="url(#couro)" stroke="#c9854f" strokeWidth="5" /><path d="M116 346 H280" stroke="#c07a4c" strokeWidth="5" opacity=".55" strokeLinecap="round" />
+    <rect x="112" y="388" width="186" height="14" rx="6" fill="url(#crom)" />
+    <path d="M136 346 V268 M252 346 V268" stroke="url(#cobr)" strokeWidth="11" /><rect x="112" y="244" width="166" height="28" rx="14" fill="url(#couro)" stroke="url(#crom)" strokeWidth="5" />
+  </svg>
+);
+
+function Experiencia() {
+  return (
+    <section id="experiencia" className="bg-madeira bg-cover bg-center py-20 md:py-28" style={{ backgroundImage: "linear-gradient(100deg,rgba(30,18,12,.6),rgba(30,18,12,.86) 55%)," + fundoFoto("barba") }}>
+      <div className={SECAO + " grid items-center gap-12 lg:grid-cols-[5fr_7fr] lg:gap-16"}>
+        <div className="relative h-[430px] md:h-[560px] lg:h-[680px]"><Cadeira3D /></div>
+        <div>
+          <Revela>
+            <Titulo>Sente, desligue o celular e deixe o resto com a gente</Titulo>
+            <p className="mt-5 max-w-[58ch] text-lg leading-relaxed text-osso/85">
+              Cuidar da aparência também é cuidar de si. No Armazém do Homem, o corte e a barba viram uma pausa na semana, em um ambiente confortável e com atenção do começo ao fim.
+            </p>
+          </Revela>
+          <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {DIFERENCIAIS.map(({ icone: Icone, nome, texto }, i) => (
+              <Revela key={nome} atraso={i * 80} className="flex gap-4">
+                <Icone size={30} strokeWidth={1.6} className="mt-0.5 shrink-0 text-ouro" />
+                <div><h3 className="text-lg font-semibold">{nome}</h3><p className="mt-1 text-areia">{texto}</p></div>
+              </Revela>
+            ))}
+          </div>
+          <Revela className="metal mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 rounded-lg px-6 py-5">
+            <strong className="w-full font-display text-3xl leading-none font-normal sm:w-auto">Pague do seu jeito</strong>
+            <span className="flex items-center gap-2 font-medium"><CreditCard size={22} />Crédito e débito</span>
+            <span className="flex items-center gap-2 font-medium"><Nfc size={22} />Aproximação (NFC)</span>
+          </Revela>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const Fachada = () => (
+  <svg viewBox="0 0 640 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ilustração da fachada na Rua Lázaro Vieira, número 842" className="absolute inset-0 h-full w-full">
+    <defs>
+      <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2a1710" /><stop offset="1" stopColor="#a85f38" /></linearGradient>
+      <linearGradient id="vid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffdca3" /><stop offset="1" stopColor="#d98f4e" /></linearGradient>
+      <pattern id="poste" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="26" height="26" fill="#f1e7da" /><rect width="26" height="9" fill="#a8372a" /><rect y="13" width="26" height="6" fill="#2d4a78" /></pattern>
+      <clipPath id="tolc"><path d="M118 262 H522 L546 318 H94Z" /></clipPath>
+    </defs>
+    <rect width="640" height="560" fill="url(#ceu)" /><circle cx="520" cy="112" r="42" fill="#f0b777" />
+    <path d="M0 330 V238 H40 V210 H96 V250 H640 V226 H600 V188 H548 V330Z" fill="#6a3a23" />
+    <rect x="0" y="262" width="92" height="208" fill="#4b2919" /><rect x="548" y="248" width="92" height="222" fill="#4b2919" />
+    <rect x="20" y="318" width="40" height="56" fill="#e0a262" opacity=".55" /><rect x="576" y="308" width="40" height="56" fill="#e0a262" opacity=".55" />
+    <rect x="92" y="150" width="456" height="320" fill="#1e1512" /><rect x="82" y="138" width="476" height="16" fill="#c9854f" />
+    <rect x="124" y="174" width="392" height="72" fill="#2b1a11" stroke="#e3b778" strokeWidth="3" />
+    <text x="320" y="228" textAnchor="middle" fill="#f1e7da" fontFamily="'League Gothic',Impact,sans-serif" fontSize="54" textLength="346" lengthAdjust="spacingAndGlyphs">ARMAZÉM DO HOMEM</text>
+    <rect className="luzes" x="128" y="318" width="212" height="122" fill="url(#vid)" /><rect x="128" y="318" width="212" height="122" fill="none" stroke="#c9854f" strokeWidth="6" /><path d="M160 437 L226 321 H258 L192 437Z" fill="#fff" opacity=".28" />
+    <path className="gira" d="M232 437 V418 H208 V408 H254 V372 Q254 364 264 364 Q274 364 274 372 V418 H250 V437Z" fill="#4a2716" />
+    <rect x="374" y="318" width="100" height="152" fill="#4a2716" stroke="#c9854f" strokeWidth="6" /><rect x="392" y="336" width="64" height="92" fill="url(#vid)" /><circle cx="462" cy="442" r="5" fill="#f0c48b" />
+    <g clipPath="url(#tolc)">{Array.from({ length: 12 }, (_, i) => <path key={i} d={`M${118 + i * 33.7} 262 h33.8 L${94 + (i + 1) * 37.7} 318 h-37.7Z`} fill={i % 2 ? "#f1e7da" : "#a8562f"} />)}</g>
+    <path d="M94 318 H546 V324 H94Z" fill="#120b08" opacity=".5" />
+    <clipPath id="pst"><rect x="496" y="336" width="30" height="100" /></clipPath><g clipPath="url(#pst)"><rect className="listras" x="496" y="300" width="30" height="180" fill="url(#poste)" /><rect x="499" y="336" width="6" height="100" fill="#fff" opacity=".45" /></g><rect x="491" y="326" width="40" height="13" rx="5" fill="#e3b778" /><rect x="491" y="433" width="40" height="13" rx="5" fill="#e3b778" />
+    <rect x="0" y="470" width="640" height="24" fill="#8a6a52" /><rect x="0" y="494" width="640" height="66" fill="#241c18" /><path d="M20 528 H640" stroke="#e3b778" strokeWidth="5" strokeDasharray="54 36" />
+    <g className="carro"><path d="M4 522 Q4 500 26 498 L52 474 Q58 468 68 468 H122 Q132 468 138 474 L158 496 L184 502 Q194 506 194 522 V530 H4Z" fill="#a8562f" /><path d="M60 496 L74 478 H94 V496Z M102 478 H120 Q126 478 130 482 L142 496 H102Z" fill="#ffdca3" /><rect x="184" y="506" width="10" height="8" rx="3" fill="#fff3d6" />
+      {[46, 152].map((x) => <g key={x}><circle cx={x} cy="530" r="16" fill="#120b08" /><circle cx={x} cy="530" r="7" fill="#c4b3a1" /></g>)}</g>
+    <g className="pino"><g transform="translate(320 138) scale(.72) translate(-320 -128)">
+    <path d="M320 128 C282 84 268 66 268 44 A52 52 0 0 1 372 44 C372 66 358 84 320 128Z" fill="#e3b778" stroke="#1c110a" strokeWidth="4" />
+    <text x="320" y="60" textAnchor="middle" fill="#1c110a" fontFamily="'League Gothic',Impact,sans-serif" fontSize="46">842</text>
+    </g></g>
+  </svg>
+);
+
+function situacao() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Sao_Paulo", weekday: "short", hour: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+  const h = +p.hour, dom = p.weekday === "Sun";
+  if (!dom && h >= 9 && h < 19) return [true, "Dentro do horário, até as 19h"];
+  if (!dom && h < 9) return [false, "Abre hoje às 09h"];
+  return [false, p.weekday === "Sat" ? "Fechado agora, abre segunda às 09h" : "Fechado agora, abre amanhã às 09h"];
+}
+
+function Localizacao() {
+  const [st, setSt] = useState(situacao);
+  useEffect(() => { const i = setInterval(() => setSt(situacao()), 60000); return () => clearInterval(i); }, []);
+  return (
+    <section id="localizacao" className="bg-fosco py-20 md:py-28">
+      <div className={SECAO}>
+        <Titulo className="mb-10 md:mb-14">No Centro de Iporá</Titulo>
+        <Revela className="grid overflow-hidden rounded-lg bg-carvao lg:grid-cols-[7fr_5fr]">
+          <figure className="group relative m-2.5 aspect-[8/7] overflow-hidden rounded-xl border border-ouro/25 bg-fosco transition-colors duration-500 hover:border-ouro/60 md:m-4 lg:aspect-auto lg:min-h-[560px]">
+            {MAPA_GOOGLE
+              ? <iframe title="Mapa da região central de Iporá" loading="lazy" className="absolute inset-0 h-full w-full border-0" src={"https://www.google.com/maps?output=embed&q=" + encodeURIComponent("Rua Lázaro Vieira, 842, Centro, Iporá, GO")} />
+              : <Ext href={MAPS} aria-label="Abrir a localização da barbearia no Google Maps" className="absolute inset-0 block -outline-offset-4">
+                  <div className="absolute inset-0 transition-transform duration-[1200ms] group-hover:scale-105">
+                    {FOTO_FACHADA ? <img src={FOTO_FACHADA} alt="Fachada da barbearia Armazém do Homem, na Rua Lázaro Vieira, 842" loading="lazy" className="h-full w-full object-cover" /> : <Fachada />}
+                  </div>
+                  {FOTO_FACHADA && <span aria-hidden="true" className="pino absolute top-5 right-5 block w-14 drop-shadow-[0_10px_14px_rgba(0,0,0,.65)] md:top-7 md:right-7 md:w-[74px]">
+                    <svg viewBox="0 0 108 136" className="block w-full"><defs><linearGradient id="pin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f9dfa9" /><stop offset=".5" stopColor="#dda866" /><stop offset="1" stopColor="#a9683a" /></linearGradient></defs>
+                      <path d="M54 132C16 88 2 70 2 50A52 48 0 0 1 106 50C106 70 92 88 54 132Z" fill="url(#pin)" stroke="#1c110a" strokeWidth="3" /><text x="54" y="67" textAnchor="middle" fill="#1c110a" fontFamily="'League Gothic',Impact,sans-serif" fontSize="48">842</text></svg>
+                  </span>}
+                  <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-2.5 bg-linear-to-t from-fosco via-fosco/85 to-transparent px-4 pt-14 pb-4 text-[15px] leading-snug text-osso md:px-5 md:text-base"><MapPin size={20} className="shrink-0 text-ouro" />Clique na fachada para abrir a localização exata no Google Maps.</figcaption>
+                </Ext>}
+          </figure>
+          <div className="flex flex-col justify-center gap-7 p-6 md:p-10">
+            <div className="flex gap-4">
+              <MapPin size={28} strokeWidth={1.6} className="mt-1 shrink-0 text-ouro" />
+              <address className="not-italic"><span className="block font-display text-4xl leading-none">Rua Lázaro Vieira, 842</span><span className="mt-2 block text-lg text-areia">Centro, Iporá - GO<br />CEP 76200-000</span></address>
+            </div>
+            <div className="flex gap-4">
+              <Clock size={28} strokeWidth={1.6} className="mt-1 shrink-0 text-ouro" />
+              <div><span className="block font-display text-4xl leading-none">Das 09h às 19h</span><span className="mt-2 block text-lg text-areia">Segunda a Sábado</span>
+                <span className="mt-2 flex items-center gap-2"><i className={"size-2.5 shrink-0 rounded-full " + (st[0] ? "bg-ouro" : "border-2 border-areia")} />{st[1]}</span></div>
+            </div>
+            <div className="flex gap-4">
+              <MessageCircle size={28} strokeWidth={1.6} className="mt-1 shrink-0 text-ouro" />
+              <div><span className="block font-display text-4xl leading-none">{FONE}</span><span className="mt-2 block text-lg text-areia">WhatsApp e telefone</span></div>
+            </div>
+            <div className="mt-2 flex flex-col gap-3">
+              <Ext href={MAPS} className={BTN + " metal"}><Navigation size={20} />Traçar Rota no Google Maps</Ext>
+              <Ext href={AGENDAR} className={VAZADO}><MessageCircle size={20} />Chamar no WhatsApp</Ext>
+            </div>
+          </div>
+        </Revela>
+      </div>
+    </section>
+  );
+}
+
+function Rodape() {
+  const link = "inline-flex min-h-11 items-center gap-2.5 transition hover:text-ouro";
+  return (
+    <footer className="bg-madeira pt-14 pb-8">
+      <div className={SECAO}>
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <p className="font-display text-6xl leading-[.9] md:text-8xl">Armazém do Homem</p>
+          <div className="flex flex-col text-osso/90">
+            <Ext href={MAPS} className={link}><MapPin size={19} />Rua Lázaro Vieira, 842, Centro, Iporá - GO</Ext>
+            <Ext href={AGENDAR} className={link}><MessageCircle size={19} />{FONE}</Ext>
+            <Ext href={INSTAGRAM} className={link}><Instagram size={19} />{HANDLE}</Ext>
+          </div>
+        </div>
+        <p className="mt-10 border-t border-osso/15 pt-6 text-[15px] text-areia">© {new Date().getFullYear()} Armazém do Homem Barbearia. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+  );
+}
+
+function App() {
+  return <div className="font-sans text-base text-osso"><Navbar /><main><Hero /><Faixa /><CenaCorte /><Servicos /><Experiencia /><Localizacao /></main><Rodape /><BotaoFlutuante /></div>;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
